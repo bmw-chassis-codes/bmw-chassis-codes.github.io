@@ -4,6 +4,10 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-25
+- Per-row source links on every trim/Specials/prototype row (real
+  recorded source where one exists, honest Methodology link where
+  not — no fabricated citations) and amber Estimate badges with
+  reasons on guessed/approximate figures.
 - Accessibility/hygiene pass: descriptive alt text on Specials and
   prototype rows, referrer policy, unambiguous copyright line
   (dataset/code vs credited photos), pre-deploy audit gate.
