@@ -4,6 +4,9 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-25
+- Per-row sources deep-dive: trims with a real source 313 → 1,017
+  of 1,226; prototypes 0 → 170 of 171; Specials 498 of 555 with
+  zero methodology-only rows. Remaining holes documented.
 - Heckblende rear panels documented per generation (E21 standard,
   E30/E34/E36 dealer accessories, E31 standard plinth, E32 period
   aftermarket) with part numbers and sources; search "heckblende".
