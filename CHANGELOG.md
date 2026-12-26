@@ -4,6 +4,34 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-26
+- Counts: 103 generations / 1,299 trims / 189 prototypes, following an
+  outside-source review pass: missing factory variants added (E10
+  Touring and Alpina A1–A4S, E3 Bavaria US cars, E9/E12 Alpina B2, E21
+  Alpina A1/3–A4S/3, E23 725i/730, E24 L6, E30 M3 Evolution I and
+  special editions, E32 long-wheelbase cars, E34 launch-engine cars,
+  D501 501A/501B/501/3, D700 700), merged trim rows split by engine
+  (F20/F30/E46/E53/E65/E84), and 16 prototypes added or split (501
+  Pininfarina, 328 Colli Volpini and Veritas Riva, Isetta Spiaggina
+  Moretti, 1500 Coupé Michelotti, E3 Bertone mock-up, Glas 1800 GL
+  Kombi, 3.0 Si Frua, Nazca M12/C2/C2 Spider, BMW AVT and others).
+  Every new row carries its source link; rows without a verified
+  freely licensed photo show NO PHOTO with a "Photos at ..." link-out.
+- Freely licensed photos restored for 13 more cars that ran NO PHOTO
+  (25 photos, Wikimedia Commons / Flickr CC / public domain, author +
+  licence credited and linked, multiple angles kept): 3200 S
+  Staatslimousine, 328 Berlin–Rome Roadster, E9 Group 2 Alpina and
+  Schnitzer cars, E31 M8 prototype, AC Schnitzer ACS2 Sport, Pandem
+  E46 M3, Koenig M635CSi widebody, and Prior Design widebodies
+  (E60/E82/E92/E93/F06). The M550d and M440d rows show the generation
+  (G30 530d / G22 M440i) and are labelled with what is pictured.
+- Sourced period prices added for 23 rows that ran unpriced (package
+  rows show car + package totals), each with its price source linked.
+- Usability and accessibility pass: keyboard-operable tabs, search
+  and photo viewer (focus trap and restore), descriptive labels and
+  live status announcements, trim sorting by price / 0–60 / top speed
+  / year with missing figures last, canonical/social/structured-data
+  tags, sitemap.xml and robots.txt, and photo-pack loading hardened
+  against short or failed range responses.
 - Freely licensed photos restored for 32 cars that ran NO PHOTO after the
   licence sweep (52 photos, Wikimedia Commons / Flickr CC / public
   domain, author + licence credited and linked): 501/502 Baur, 3/15 and

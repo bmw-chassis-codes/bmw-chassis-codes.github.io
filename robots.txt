@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bmw-chassis-codes.github.io/sitemap.xml
