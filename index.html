@@ -376,7 +376,7 @@
   .factory-toggle input{width:20px;height:20px}
   #d-eng-issues .engissue{margin:8px 2px;line-height:1.55}
 
-  /* Arlo review fixes: readable minimums, sticky trim name, compact landing */
+  /* outside-source review fixes: readable minimums, sticky trim name, compact landing */
   .credit,.gcredit,.bodycard .bcredit,.upcredit,.vcredit{font-size:13.5px}
   .eratabs .cnt{font-size:13px}
   .seriesfilter button .n{font-size:13px}
@@ -3985,7 +3985,7 @@ function setEngSort(v){ engSort=v; buildEngines(); }
    "b" = concept that led to a production model, "c" = standalone/homage.
    link = the production generation code this car connects to (or null);
    verb says how: "Based on" / "Led to" / "Honors" / "Built on". */
-/* Prototype count = PROTOS.length (171 after the Gemini round-2 audit additions, all ids unique and
+/* Prototype count = PROTOS.length (171 after the outside-source round-2 audit additions, all ids unique and
    each assigned to exactly one series bucket in PROTO_SERIES_IDS, whose
    buckets also sum to 171; every prototype also has a PROTO_DRIVE_EXC entry). Do NOT count id objects site-wide: the 11
    DESIGN era definitions also carry {id:...} and are not prototypes —
@@ -4732,9 +4732,9 @@ function protoItems(p){
   return items;
 }
 
-/* ===== Gemini dump cross-reference fixes (2026-12-22) =====
-   Gemini was the lead; every change below was verified in the three
-   xref lanes (current / historical / drivetrain-issues). Gemini's
+/* ===== outside-source dump cross-reference fixes (2026-12-22) =====
+   outside-source was the lead; every change below was verified in the three
+   xref lanes (current / historical / drivetrain-issues). outside-source's
    unsupported claims (Ihle >100, Autenrieth dozens, TC4 +2 prototypes,
    UKL2 as current label, S58 plastic oil-filter housing, N47 2015
    redesign) are deliberately NOT propagated. */
@@ -5018,8 +5018,8 @@ window.ENG_ISSUE={
 
 
 
-/* ===== Gemini round-3 audit fixes (2026-12-22 late) =====
-   Gemini was the lead; each item below was verified in code and/or
+/* ===== outside-source round-3 audit fixes (2026-12-22 late) =====
+   outside-source was the lead; each item below was verified in code and/or
    against a published source before changing. Rejected claims are
    listed in the build report, not propagated here. */
 (function(){
@@ -5408,7 +5408,7 @@ if(DETAIL['E24']&&DETAIL['E24'].b[1]){ var b=DETAIL['E24'].b[1];
 })();
 </script>
 <script>
-/* ===== Usefulness layer (Gemini audit 2026-12-23): search, combinable
+/* ===== Usefulness layer (outside-source audit 2026-12-23): search, combinable
    filters, grouped detail tables, deep links, highlight, cleanup.
    Wraps existing renderers; data and counts untouched. ===== */
 (function(){
@@ -7269,7 +7269,7 @@ function fromHash(){
 })();
 
 
-/* ===== Arlo review fixes (2026-12-23): combinable-filter honesty, scoped
+/* ===== outside-source review fixes (2026-12-23): combinable-filter honesty, scoped
    clear, search counts/multi-word/accent/synonyms/ranking/keyboard, deep
    links (hashchange, case, view/filter/trim state, disclaimer), empty
    states, series-wall discoverability, thin-blurb enrichment. ===== */
