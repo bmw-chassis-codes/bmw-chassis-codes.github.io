@@ -1292,9 +1292,16 @@ function updateDecoder(){
   var landing = !document.getElementById('view-era').classList.contains('hidden')
     && document.getElementById('view-detail').classList.contains('hidden')
     && document.getElementById('view-disclaimers').classList.contains('hidden')
+    && ['view-mini','view-rolls','view-related-detail'].every(function(id){
+         var e=document.getElementById(id); return !e||e.classList.contains('hidden'); })
     && era==="all" && series==="all" && bodyType==="all";
   if(d) d.classList.toggle('hidden', !landing);
   if(intro) intro.classList.toggle('hidden', !landing);
+  /* The decoder toggle button lives outside #decoder, so hide it with
+     the section — otherwise "How to read a BMW chassis code" sits on
+     the MINI/Rolls-Royce pages (and every non-landing view). */
+  var dtog=document.querySelector('.decoder-toggle');
+  if(dtog) dtog.classList.toggle('hidden', !landing);
 }
 function render(){
   updateDecoder();
@@ -12732,6 +12739,220 @@ var CORRECTION_ENDPOINT_ID="f49a5db922cdb18babc772c8e889ae48"; /* ACTIVATION: se
   });
   var modal=document.getElementById("correction-modal");
   if(modal) modal.addEventListener("click",function(ev){ if(ev.target===modal) window.closeCorrection(); });
+})();
+
+
+/* ===== MINI/Rolls coachbuilt+specials+prototypes shortcut (2026-12-26) =====
+   Header hyperlink + filter-row chip in each related-brand section jump
+   straight to a dedicated specials view for that brand only (no scrolling
+   past every generation): #view=mini&specials=1 / #view=rolls&specials=1,
+   optional &cat=coachbuild|specials|prototypes and &q=search. The existing
+   specials index table and concept/coachbuild cards are moved into that
+   view unchanged (same rows, sources, NO PHOTO link-outs); category chips
+   and one search box filter across all of them. */
+(function(){
+  function el(id){ return document.getElementById(id); }
+  var BRANDS={
+    mini:{label:"MINI",groups:[["prototypes","mini-concepts","MINI concepts & trials"],
+                               ["specials","mini-specials","MINI specials & editions"]]},
+    rolls:{label:"Rolls-Royce",groups:[["coachbuild","rolls-coach","Coachbuild"],
+                               ["prototypes","rolls-concepts","EX experimental and concept cars"],
+                               ["specials","rolls-specials","Rolls-Royce Bespoke index"]]}
+  };
+  var CATS=[["all","All"],["coachbuild","Coachbuild"],["specials","Specials"],
+            ["prototypes","Prototypes & concepts"]];
+  var state={mini:{on:false,cat:"all",q:""},rolls:{on:false,cat:"all",q:""}};
+  function isCoachRow(brand,tr){
+    var t=tr.textContent.toLowerCase();
+    return brand==="mini" ? t.indexOf("third-party/coachbuilt")>=0
+                          : t.indexOf("third-party coachbuild")>=0;
+  }
+  function counts(brand){
+    var rows=el(brand+"-specials-body");
+    var nRows=rows?rows.rows.length:0, nCoachRows=0;
+    if(rows) Array.prototype.forEach.call(rows.rows,function(tr){ if(isCoachRow(brand,tr)) nCoachRows++; });
+    var nProto=brand==="mini"?RELATED.miniConcepts.length:RELATED.rollsConcepts.length;
+    var nCoachCards=brand==="rolls"?RELATED.rollsCoach.length:0;
+    return {all:nRows+nProto+nCoachCards,coachbuild:nCoachCards+nCoachRows,
+            specials:nRows,prototypes:nProto};
+  }
+  function ensure(brand){
+    var sec=el("view-"+brand); if(!sec||el(brand+"-specials-panel")) return;
+    var c=counts(brand);
+    /* Header hyperlink, right under the intro. */
+    var link=document.createElement("p"); link.className="specshortcut";
+    link.innerHTML='<a href="#view='+brand+'&specials=1">Coachbuilt, specials &amp; prototypes \u2192</a>'
+      +' <span class="related-note">'+c.all+' entries \u2014 skip the generations</span>';
+    var note=sec.querySelector(".estnote");
+    if(note&&note.parentNode===sec) sec.insertBefore(link,note.nextSibling);
+    else sec.insertBefore(link,sec.firstChild);
+    /* Dedicated panel; existing groups move in with their headings. */
+    var panel=document.createElement("div");
+    panel.id=brand+"-specials-panel"; panel.className="hidden";
+    panel.setAttribute("aria-label",BRANDS[brand].label+" coachbuilt, specials and prototypes");
+    var head=document.createElement("div");
+    head.innerHTML='<h3 class="enghead"><span class="ecode">'+BRANDS[brand].label
+      +' coachbuilt, specials &amp; prototypes</span><span class="emeta" id="'+brand+'-spec-meta"></span></h3>'
+      +'<p><a href="#view='+brand+'" data-spec-back="'+brand+'">\u2190 Back to '+BRANDS[brand].label+' generations</a></p>'
+      +'<div class="seriesfilter" id="'+brand+'-spec-cats" aria-label="Filter by kind"></div>'
+      +'<p><label>Search these entries <input type="search" id="'+brand+'-spec-q" '
+      +'placeholder="name, base car, category\u2026" aria-label="Search '+BRANDS[brand].label+' specials"></label> '
+      +'<span class="related-note" id="'+brand+'-spec-count" aria-live="polite"></span></p>';
+    panel.appendChild(head);
+    BRANDS[brand].groups.forEach(function(g){
+      var node=el(g[1]); if(!node) return;
+      var wrap=document.createElement("div");
+      wrap.id=brand+"-spec-group-"+g[0]; wrap.setAttribute("data-spec-group",g[0]);
+      var prev=node.previousElementSibling;
+      if(prev&&prev.tagName==="H3"&&prev.className.indexOf("enghead")>=0) wrap.appendChild(prev);
+      wrap.appendChild(node);
+      panel.appendChild(wrap);
+    });
+    sec.appendChild(panel);
+    /* Category chips with counts. */
+    var chips=el(brand+"-spec-cats");
+    CATS.forEach(function(cat){
+      var b=document.createElement("button"); b.type="button";
+      b.setAttribute("data-spec-cat",cat[0]);
+      b.innerHTML=(brand==="rolls"&&cat[0]==="specials"?"Bespoke specials":cat[1])
+        +' <span class="n">'+c[cat[0]]+"</span>";
+      b.onclick=function(){ setCat(brand,cat[0],true); };
+      chips.appendChild(b);
+    });
+    el(brand+"-spec-q").addEventListener("input",function(){
+      state[brand].q=this.value; apply(brand); writeHash(brand,true);
+    });
+    head.querySelector("[data-spec-back]").addEventListener("click",function(ev){
+      ev.preventDefault(); exit(brand,true);
+    });
+    /* Filter-row chip: jump straight here from the generation filters. */
+    var sortRow=sec.querySelector(".rel-sortrow");
+    if(sortRow&&!el(brand+"-spec-chip")){
+      var chip=document.createElement("button");
+      chip.type="button"; chip.id=brand+"-spec-chip"; chip.className="clearfilters";
+      chip.textContent="Coachbuilt & specials \u2192";
+      chip.onclick=function(){ open(brand,"all","",true); };
+      sortRow.appendChild(chip);
+    }
+    var st=document.createElement("style");
+    st.textContent=".specshortcut{margin:10px 0 2px;font-weight:700}"
+      +".specshortcut a{font-size:16px}";
+    document.head.appendChild(st);
+  }
+  function hashFor(brand){
+    var st=state[brand],p=["view="+brand,"specials=1"];
+    if(st.cat!=="all") p.push("cat="+st.cat);
+    if(st.q) p.push("q="+encodeURIComponent(st.q));
+    return "#"+p.join("&");
+  }
+  function writeHash(brand,replace){
+    try{ history[replace?"replaceState":"pushState"]({specials:brand},"",hashFor(brand)); }catch(e){}
+  }
+  function apply(brand){
+    var st=state[brand],q=st.q.trim().toLowerCase(),shown=0,total=0;
+    BRANDS[brand].groups.forEach(function(g){
+      var wrap=el(brand+"-spec-group-"+g[0]); if(!wrap) return;
+      var groupOn=st.cat==="all"||st.cat===g[0]
+        ||(st.cat==="coachbuild"&&g[0]==="specials"); /* coachbuilt rows live in the index */
+      var groupShown=0;
+      if(g[0]==="specials"){
+        var body=el(brand+"-specials-body");
+        if(body) Array.prototype.forEach.call(body.rows,function(tr){
+          total++;
+          var on=groupOn&&(st.cat!=="coachbuild"||isCoachRow(brand,tr))
+            &&(!q||tr.textContent.toLowerCase().indexOf(q)>=0);
+          tr.style.display=on?"":"none"; if(on){shown++;groupShown++;}
+        });
+        var fc=el(brand+"-specials-count");
+        if(fc) fc.textContent=groupShown+" shown";
+      }else{
+        Array.prototype.forEach.call(wrap.querySelectorAll("article.card"),function(card){
+          total++;
+          var on=groupOn&&(!q||card.textContent.toLowerCase().indexOf(q)>=0);
+          card.style.display=on?"":"none"; if(on){shown++;groupShown++;}
+        });
+      }
+      wrap.classList.toggle("hidden",!groupOn||groupShown===0);
+    });
+    var chips=el(brand+"-spec-cats");
+    if(chips) Array.prototype.forEach.call(chips.children,function(b){
+      b.setAttribute("aria-pressed",b.getAttribute("data-spec-cat")===st.cat?"true":"false");
+    });
+    var meta=el(brand+"-spec-meta"); if(meta) meta.textContent=shown+" of "+total+" entries";
+    var cnt=el(brand+"-spec-count");
+    if(cnt) cnt.textContent=shown+" of "+total+" shown"
+      +(st.cat==="coachbuild"?" (coachbuilt entries, incl. labelled third-party rows in the index)":"");
+  }
+  function setCat(brand,cat,push){
+    state[brand].cat=cat; apply(brand); if(push) writeHash(brand,false);
+  }
+  function setMode(brand,on){
+    state[brand].on=on;
+    var sec=el("view-"+brand); if(!sec) return;
+    Array.prototype.forEach.call(sec.children,function(node){
+      if(node.id===brand+"-specials-panel") node.classList.toggle("hidden",!on);
+      else if(node.classList.contains("listhead")||node.classList.contains("specshortcut"))
+        node.classList.toggle("hidden",false);
+      else node.classList.toggle("hidden",on);
+    });
+  }
+  function open(brand,cat,q,push){
+    ensure(brand);
+    state[brand].cat=CATS.some(function(c){return c[0]===cat;})?cat:"all";
+    state[brand].q=q||"";
+    var input=el(brand+"-spec-q"); if(input) input.value=state[brand].q;
+    /* Show the brand section without the tab handler stripping our hash. */
+    window._relatedBrand=brand;
+    if(typeof hideDisclaimersOnly==="function") hideDisclaimersOnly();
+    currentView=brand;
+    ["view-era","view-list","view-m","view-engines","view-proto","view-detail",
+     "view-protodetail","view-related-detail"].forEach(function(id){
+       var e=el(id); if(e) e.classList.add("hidden"); });
+    el("view-mini").classList.toggle("hidden",brand!=="mini");
+    el("view-rolls").classList.toggle("hidden",brand!=="rolls");
+    ["era","m","engines","proto","mini","rolls"].forEach(function(t){
+      var e=el("tab-"+t); if(e) e.setAttribute("aria-selected",t===brand?"true":"false"); });
+    document.body.classList.remove("detail-open");
+    setMode(brand,true); apply(brand);
+    if(typeof updateDecoder==="function") updateDecoder();
+    if(push) writeHash(brand,false);
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function exit(brand,push){
+    setMode(brand,false);
+    if(push){ try{ history.pushState({related:brand},"","#view="+brand); }catch(e){} }
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  window.openBrandSpecials=open;
+  var _openRelatedSpec=window.openRelated;
+  window.openRelated=function(brand,code){
+    _openRelatedSpec(brand,code);
+    if(typeof updateDecoder==="function") updateDecoder();
+  };
+  /* Tab navigation back to a brand leaves specials mode. */
+  var _showViewSpec=window.showView;
+  window.showView=function(v){
+    if((v==="mini"||v==="rolls")&&state[v].on) setMode(v,false);
+    _showViewSpec(v);
+    if(typeof updateDecoder==="function") updateDecoder();
+  };
+  var _specInitialHash=location.hash||"";
+  function fromHash(useInitial){
+    var m=/^#view=(mini|rolls)&specials=1(?:&(.*))?$/.exec(useInitial?_specInitialHash:(location.hash||""));
+    if(!m) return false;
+    var params={};
+    (m[2]||"").split("&").forEach(function(pair){
+      var i=pair.indexOf("="); if(i>0) params[pair.slice(0,i)]=decodeURIComponent(pair.slice(i+1));
+    });
+    open(m[1],params.cat||"all",params.q||"",false);
+    writeHash(m[1],true);
+    return true;
+  }
+  window.addEventListener("hashchange",function(){ setTimeout(function(){ fromHash(false); },0); });
+  ensure("mini"); ensure("rolls");
+  /* Init routing strips unknown params synchronously, so replay the
+     captured initial hash after it has run. */
+  setTimeout(function(){ fromHash(true); },0);
 })();
 
 /* init */

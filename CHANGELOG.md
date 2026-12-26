@@ -3,6 +3,19 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (MINI/Rolls specials shortcut)
+- MINI and Rolls-Royce sections now carry a header hyperlink —
+  "Coachbuilt, specials & prototypes" (MINI 159 entries, Rolls-Royce
+  134) — plus a "Coachbuilt & specials" chip in the filter row, both
+  jumping straight to a dedicated specials view for that brand instead
+  of scrolling past every generation. Category chips (All / Coachbuild
+  / Specials / Prototypes & concepts, with counts) and one search box
+  filter across the specials index and the concept/coachbuild cards;
+  deep links work, e.g. #view=rolls&specials=1&cat=coachbuild.
+- The "How to read a BMW chassis code" decoder (and its toggle button)
+  no longer appears on MINI/Rolls-Royce pages, their specials views or
+  their generation detail pages; it stays on the BMW landing view.
+
 ## 2026-12-26 (mobile text cutoff fix)
 - Long pills/chips (body-style, spec, tag, badge, photo badge/position)
   now wrap within the screen instead of clipping at the right edge on
