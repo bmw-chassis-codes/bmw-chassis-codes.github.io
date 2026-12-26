@@ -4,8 +4,9 @@
 
 Copyright © 2026 BMW Chassis Codes.
 
-The original content of this site and repository — the compiled dataset,
-text, structure, and code — is licensed under the
+The original content of this site and repository — the compiled dataset
+(including the MINI and Rolls-Royce related-brand sections), text,
+structure, and code — is licensed under the
 [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
 
 You may use, copy, redistribute, and build on it, non-commercially,
@@ -31,9 +32,9 @@ corrected, credited differently, or removed, email sigh@muse.ai.
 
 ## Trademarks and accuracy
 
-BMW, model names, and chassis designations are trademarks of BMW AG. This
-is an unofficial enthusiast reference, not affiliated with or endorsed by
-BMW AG, compiled from public sources. Some figures — production totals,
+BMW, MINI, Rolls-Royce, model names, and chassis designations are trademarks
+of their respective owners. This is an unofficial enthusiast reference, not
+affiliated with or endorsed by BMW AG, MINI or Rolls-Royce Motor Cars, compiled from public sources. Some figures — production totals,
 prices, performance numbers, and conversion costs — are estimates and are
 labeled as such where they appear; others may simply be wrong despite
 checking. Corrections are welcome at sigh@muse.ai.

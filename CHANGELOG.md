@@ -3,6 +3,35 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (MINI + Rolls-Royce)
+- New labelled related-brand tabs, counts kept separate from BMW
+  (103 generations / 1,350 trims / 189 prototypes unchanged):
+  MINI 21 BMW-era generations (R50–U25; no U24 entry — no production
+  U24 verified) / 113 trim rows, classic Mini predecessor 9 entries /
+  37 trim rows (pre-BMW, period bhp), 22 MINI concepts and trials;
+  Rolls-Royce 8 BMW-produced generations / 32 trim rows including
+  Black Badge, 4 coachbuild entries, 5 EX experimental cars.
+  Pre-BMW Crewe Rolls-Royce is a predecessor note only.
+- Every trim row: engine, PS + hp (classic period bhp), torque,
+  gearbox, acceleration with 0–100 km/h or 0–60 mph basis marked,
+  production scope, per-row source link, Estimate badges on
+  approximate/conflicting figures. Prices (60 of 182 rows sourced)
+  show period price + period dollars + today's money on the existing
+  FX/CPI machinery; historical GBP/USD annual averages added for
+  classic-Mini prices. Gaps left blank, not guessed.
+- Photos: 254 freely licensed photos hosted as loose assets
+  (151 MINI, 103 Rolls-Royce), author + licence credited and linked
+  to Wikimedia Commons, resized to at most 1920 px, EXIF stripped
+  after licence verification. NO PHOTO + link-out where no freely
+  licensed photo was verified (7 MINI concepts, Droptail, Hyperion,
+  100EX, 103EX, Boat Tail second/third cars); generation-shown
+  photos labelled.
+- Search and deep links (#view=mini, #view=rolls, &gen=CODE) cover
+  the new sections. Dataset/text CC BY-NC 4.0 covers the new data;
+  photos remain under their credited owners' licences.
+- Not deployed in this change; deploy sync must include the new
+  MINI-*.jpg / RR-*.jpg loose assets.
+
 ## 2026-12-26 (later)
 - Re-audit fixes from an outside source, verified before import: silent
   no-op corrections landed (Isetta, E3 Bavaria, E21 320/6, G06 split,
