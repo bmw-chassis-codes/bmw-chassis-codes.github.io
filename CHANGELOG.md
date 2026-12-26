@@ -3,6 +3,15 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26
+- Photo licence sweep: every hosted photo is now freely licensed
+  (Creative Commons / public domain via Wikimedia Commons), credited
+  with author + licence and linked to its Commons file page. Cars
+  whose only photo had no free licence now show NO PHOTO with a
+  "Photos at ..." link to the original post/page instead of a hosted
+  copy. EXIF metadata stripped losslessly; photo packs rebuilt as
+  valid stored zips (no recompression or downscaling).
+
 ## 2026-12-25
 - Prices: "in period dollars" wording (same number) plus CPI-U
   inflation-adjusted "in today's money" beside it.
