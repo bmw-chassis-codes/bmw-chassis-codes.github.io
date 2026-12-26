@@ -3,6 +3,58 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (photo loader fix, site-wide)
+- Generation hero photos load again everywhere (Browse, List, detail
+  hero, Engines and Specials "generation shown" rows, body-style lead
+  card): hero filenames are built as .jpg, matching the hosted pack
+  (101 generations) and loose G50/G65 files, instead of the old .webp
+  names that no longer exist hosted and rendered as black slabs. The
+  loader also rewrites any stray .webp reference whose .jpg twin is
+  hosted; licence-removed .webp photos stay NO PHOTO with their
+  credit/source link, never requested.
+- MINI and Rolls-Royce photos (cards, detail hero, galleries) now load
+  through the same photo loader as BMW photos instead of plain image
+  tags that never cleared the "Loading photo" placeholder.
+- No photo can hang on "Loading photo" or a black slab any more: load
+  errors and a 25-second timeout show a failed-photo message with the
+  credit and source link that sit with every photo, dead photos show
+  NO PHOTO, and a late-arriving photo still replaces the fallback.
+  Hosted photos remain 100% freely licensed and credited; no photo
+  files changed.
+
+## 2026-12-26 (MINI / Rolls-Royce browse controls)
+- MINI and Rolls-Royce tabs get the same browse controls as the BMW
+  side. MINI opens on the BMW era with a one-tap era toggle
+  (BMW MINI / Classic Mini / All eras) instead of scrolling through
+  both stacked grids; body/doors filters (3-door, 5-door, Clubman
+  barn-door, Clubvan, Countryman, Aceman, Convertible, Roadster,
+  Coupé, Paceman, plus classic saloon/estate/van/Moke), fuel
+  (petrol/diesel/electric/plug-in hybrid) and JCW-only. Rolls-Royce
+  gets era (early Goodwood / Architecture of Luxury), model, body,
+  fuel and Black Badge filters. Filters combine with cross-counts,
+  each brand has its own scoped Clear, and both sort by year, name,
+  top-trim power, lowest sourced price in today's money, or stated
+  generation production total (missing figures last, never guessed).
+  Fuel + JCW/Black Badge must match on a single trim. Deep links
+  carry the picks, e.g. #view=mini&era=classic&body=convertible and
+  #view=rolls&era=aol&fuel=electric; concepts/coachbuild/EX lists
+  below the grids stay unfiltered and say so. Counts unchanged
+  (MINI 21 BMW-era + 9 classic generations, Rolls-Royce 8).
+  Not deployed in this change.
+
+## 2026-12-26 (MINI completeness audit)
+- MINI audit against BMW Group/MINI press and model lists: 16 verified
+  BMW-era rows added (129 total) — R55 Cooper S pre-facelift and the
+  three Clubvan panel vans, R61 Cooper S pre-facelift, R57 Cooper SD,
+  R56 Inspired by Goodwood (1,000), F56 JCW Challenge (53), 1499 GT
+  (1,499) and Paddy Hopkirk Edition (100 UK), F54 Clubman Final
+  Edition (1,969), F57 Cooper D and Cooper SE electric convertible
+  (999), F67 JCW Convertible, and North-American U25 Countryman S/JCW
+  ALL4 tunes. Classic predecessor 39 rows (Cooper Monte Carlo 1994,
+  Mini 40 1999 added); 23 concepts (Scooter E added, NO PHOTO with
+  link-out). No U24 entry: no production U24 verified. No full JCW
+  5-door (F65) verified — JCW Sport is a Cooper S styling trim.
+
 ## 2026-12-26 (MINI + Rolls-Royce)
 - New labelled related-brand tabs, counts kept separate from BMW
   (103 generations / 1,350 trims / 189 prototypes unchanged):
