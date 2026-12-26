@@ -403,6 +403,7 @@
     <div class="roundel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <h1>BMW <em>Chassis</em> Codes</h1>
     <p class="lede" id="site-intro">All 103 BMW generations, 1929–today — every trim, engine, body style and special. Search a code (F80, B58) or browse below.</p>
+    <p class="estnote methodnote">Spot something incorrect — a wrong figure, photo or credit? Email <a href="mailto:sigh@muse.ai?subject=BMW%20Chassis%20Codes%20correction">sigh@muse.ai</a> and it will be checked and fixed.</p>
 
     <section class="decoder" id="decoder" aria-label="How to read a BMW chassis code">
       <div>
@@ -7044,7 +7045,6 @@ function renderSpecialRows(rows,label){
   });
   var rl=$('m-result'); if(rl) rl.textContent='Showing '+rows.length+' '+label;
   document.querySelectorAll('#mfilter button').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-mf')===mFilter?'true':'false'); });
-  var bw=$('m-brand-wrap'); if(bw) bw.classList.add('hidden');
   updateClearButtons();
 }
 window.buildMIndex=function(){
@@ -7060,6 +7060,27 @@ window.buildMIndex=function(){
       var seen={},ded=[]; rows.forEach(function(m){ var k=m.code+'|'+m.name; if(!seen[k]){seen[k]=1;ded.push(m);} });
       rows=ded;
     }
+    /* Maker-brand filter + Brand A-Z sort for Coachbuilt and Tuners,
+       same as Protection/Race in the base builder. */
+    var bw=$('m-brand-wrap');
+    if(mFilter==='coachbuilt-true'||mFilter==='tuners'){
+      if(bw) bw.classList.remove('hidden');
+      var bcounts={}; rows.forEach(function(m){ bcounts[m.maker]=(bcounts[m.maker]||0)+1; });
+      if(mBrand!=="all" && !bcounts[mBrand]) mBrand="all";
+      var bf=$('m-brand-filter');
+      if(bf){ bf.innerHTML="";
+        var mkb=function(val,label,n){ var b=document.createElement('button');
+          b.setAttribute('aria-pressed', mBrand===val?"true":"false");
+          b.innerHTML=label+' <span class="n">'+n+'</span>';
+          b.onclick=(function(v){ return function(){ setMBrand(v); }; })(val);
+          bf.appendChild(b); };
+        mkb("all","All makers",rows.length);
+        Object.keys(bcounts).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(x){ mkb(x,x,bcounts[x]); });
+      }
+      document.querySelectorAll('#m-sort button').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-msort')===mSort?"true":"false"); });
+      if(mBrand!=="all") rows=rows.filter(function(m){ return m.maker===mBrand; });
+      if(mSort==="brand") rows=rows.slice().sort(function(a,b){ return (a.maker||"").localeCompare(b.maker||"") || a.start-b.start || (a.code<b.code?-1:(a.code>b.code?1:0)); });
+    } else if(bw) bw.classList.add('hidden');
     renderSpecialRows(rows, mFilter==='tuners'?'tuner / kit conversions':mFilter==='coachbuilt-true'?'coachbuilt cars':'specials — M, Alpina, coachbuilt, tuners, Protection & Race');
   } else {
     _buildMIndex();
