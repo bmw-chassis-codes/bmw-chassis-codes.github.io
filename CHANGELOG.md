@@ -27,7 +27,7 @@ Newest first.
   Alpina to zero, G65/G50 heroes filled, prototypes 16 → 9. Remaining
   rows are documented as genuinely unphotographed.
 - Sticky jump-pill bar fixed so content no longer clips underneath it.
-- Arlo's complete review implemented: filters truly combine with
+- an outside source's complete review implemented: filters truly combine with
   cross-counts, search counts/multi-word/accent folding/synonyms, deep
   links restore view/filter/sort, empty states, meta/social tags.
 - Price rows fixed (real amounts, no placeholders); BIEMME hearses and
