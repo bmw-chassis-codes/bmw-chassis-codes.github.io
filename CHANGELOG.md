@@ -1,0 +1,51 @@
+# Changelog
+
+Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
+Newest first.
+
+## 2026-12-25
+- Site moved to GitHub Pages: https://bmw-chassis-codes.github.io/
+  (the old pages.dev copy is frozen and no longer updated).
+- Coachbuilt and Tuners & Kits can now be filtered by maker brand and
+  sorted Brand A–Z, same as Protection and Race.
+- Added a corrections contact (sigh@muse.ai), an estimates/accuracy
+  note, and a license: all rights reserved on the compiled dataset and
+  code; photos remain their credited photographers'/rights holders'.
+
+## 2026-12-23
+- Gearbox column filled for 1,221 of 1,226 trims (5 genuinely
+  unpublished/unverified rows left dashed), including the NA7 iX4
+  single-speed dual-motor AWD verified from BMW's own specifications.
+- Deep photo sweep of every NO PHOTO row: Specials 99 → 11, Race and
+  Alpina to zero, G65/G50 heroes filled, prototypes 16 → 9. Remaining
+  rows are documented as genuinely unphotographed.
+- Sticky jump-pill bar fixed so content no longer clips underneath it.
+- Arlo's complete review implemented: filters truly combine with
+  cross-counts, search counts/multi-word/accent folding/synonyms, deep
+  links restore view/filter/sort, empty states, meta/social tags.
+- Price rows fixed (real amounts, no placeholders); BIEMME hearses and
+  the 3200 S Staatslimousine added; 505 Pullman corrected to 1 built.
+- Counts: 103 generations / 1,226 trims / 171 prototypes /
+  252 coachbuilt / 61 Protection / 51 Race / 70 Alpina.
+
+## 2026-12-22
+- Coachbuilt coverage extended past ~2003: modern tuners and retro
+  conversions people actually bought (Mansory, Manhart, and others),
+  each with photo, production and performance numbers where sourced.
+- Protection models placed as trims near coachbuilt; non-BMW sections
+  sortable by maker brand; engines sortable by fuel.
+- Coachbuilt prices shown as "Car cost (xx,xxx) · Conversion cost
+  (xx,xxx)"; estimates labeled "approximate" with formulas on the
+  methodology/disclaimers page.
+- Full-resolution photos restored (stored packs, byte-identical JPEGs).
+
+## 2026-12-21
+- Deep-dive verification pass: per-trim fuel-tank capacities, factory
+  gas models (316g Compact, 518g Touring), LPG conversion systems by
+  brand with published derates, hybrid breakdowns.
+
+## 2026-12-14
+- Full trim audit: 165 missing trims found and added.
+
+## 2026-12-05
+- First public deploy.
