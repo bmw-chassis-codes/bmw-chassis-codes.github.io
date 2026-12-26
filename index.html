@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23111318'/%3E%3Cpath d='M32 32 L32 12 A20 20 0 0 1 52 32 Z' fill='%230066b1'/%3E%3Cpath d='M32 32 L52 32 A20 20 0 0 1 32 52 Z' fill='%23ffffff'/%3E%3Cpath d='M32 32 L32 52 A20 20 0 0 1 12 32 Z' fill='%230066b1'/%3E%3Cpath d='M32 32 L12 32 A20 20 0 0 1 32 12 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="description" content="All 103 BMW generations from 1929 to today — every trim, engine, body style, M/Alpina/coachbuilt/Protection/Race special and prototype, with production figures and photos. Search a chassis code like F80 or an engine like B58." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="BMW Chassis Codes" />
@@ -403,7 +404,7 @@
     <div class="roundel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <h1>BMW <em>Chassis</em> Codes</h1>
     <p class="lede" id="site-intro">All 103 BMW generations, 1929–today — every trim, engine, body style and special. Search a code (F80, B58) or browse below.</p>
-    <p class="estnote methodnote">Spot something incorrect — a wrong figure, photo or credit? Email <a href="mailto:sigh@muse.ai?subject=BMW%20Chassis%20Codes%20correction">sigh@muse.ai</a> and it will be checked and fixed. Some numbers are estimates and may be incorrect; all images are credited to their photographers/rights holders. © All rights reserved — see <a href="https://github.com/bmw-chassis-codes/bmw-chassis-codes.github.io/blob/main/LICENSE.md" target="_blank" rel="noopener">license</a> · <a href="https://github.com/bmw-chassis-codes/bmw-chassis-codes.github.io/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
+    <p class="estnote methodnote">Spot something incorrect — a wrong figure, photo or credit? Email <a href="mailto:sigh@muse.ai?subject=BMW%20Chassis%20Codes%20correction">sigh@muse.ai</a> and it will be checked and fixed. Some numbers are estimates and may be incorrect; all images are credited to their photographers/rights holders. © 2026 BMW Chassis Codes — dataset &amp; code all rights reserved, photos © their credited owners; see <a href="https://github.com/bmw-chassis-codes/bmw-chassis-codes.github.io/blob/main/LICENSE.md" target="_blank" rel="noopener">license</a> · <a href="https://github.com/bmw-chassis-codes/bmw-chassis-codes.github.io/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
 
     <section class="decoder" id="decoder" aria-label="How to read a BMW chassis code">
       <div>
@@ -2438,7 +2439,7 @@ function openDetail(code,from,skipPush,bodyIdx){
     psec.classList.remove('hidden');
     rel.forEach(function(p){
       var pb=document.createElement('button'); pb.className='protocard';
-      pb.innerHTML=(p.img?'<img data-packsrc="assets/'+p.img+'" alt="" loading="lazy">':'')
+      pb.innerHTML=(p.img?'<img data-packsrc="assets/'+p.img+'" alt="'+esc(p.name||'BMW prototype')+'" loading="lazy">':'')
         +'<span><span class="pname">'+p.name+'<span class="prototag">Prototype</span>'+protoThirdPartyTag(p)+'</span><span class="pmeta">'+p.years+' · '+protoMetaFor(p)+'</span>'+specLineProto(p)+'<span class="pgo">See the prototype →</span></span>';
       pb.onclick=(function(pid){ return function(){ openProto(pid,true); }; })(p.id);
       pbox.appendChild(pb);
@@ -7034,7 +7035,7 @@ function renderSpecialRows(rows,label){
   var ul=$('m-list'); ul.innerHTML="";
   rows.forEach(function(m){
     var li=document.createElement('li'); var b=document.createElement('button'); b.className="row";
-    b.innerHTML='<span class="rphoto">'+(m.photo?'<img data-packsrc="'+m.photo+'" alt="" loading="lazy">':'<span class="thumb thumb-nophoto">NO PHOTO</span>')+'</span>'
+    b.innerHTML='<span class="rphoto">'+(m.photo?'<img data-packsrc="'+m.photo+'" alt="BMW '+esc(m.code)+' '+esc(trimPart(m.name).trim())+'" loading="lazy">':'<span class="thumb thumb-nophoto">NO PHOTO</span>')+'</span>'
       +'<span class="rbody"><span class="rhead"><span class="rc">'+esc(m.code)+'</span><span class="pill">'+esc(m.car)+'</span>'
       +'<span class="mtag">'+esc(m.cls==='coachbuilt'?(isTunerMaker(m.maker)?'Tuner / Kit':'Coachbuilt'):m.cls)+'</span></span>'
       +'<span class="rm"><span class="trimname">'+esc(trimPart(m.name).trim())+'</span>'+engineChip(m.name)+' <span class="engdesc">'+esc(engineDesc(m.name))+'</span></span>'
