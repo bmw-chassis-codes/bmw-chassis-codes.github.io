@@ -5,7 +5,8 @@ Live site: https://bmw-chassis-codes.github.io/
 All 103 BMW generations, 1929–today — every trim, engine, body style and
 special, with production figures and credited photos.
 
-See [LICENSE.md](LICENSE.md): all rights reserved on the compiled dataset
-and code; photos belong to their credited photographers/rights holders.
+See [LICENSE.md](LICENSE.md): dataset and code are CC BY-NC 4.0 — use them freely for non-commercial purposes,
+just cite BMW Chassis Codes as your source with a link. Photos belong to
+their credited photographers/rights holders under their own licences.
 Some numbers are estimates and may be incorrect — corrections to
 sigh@muse.ai.

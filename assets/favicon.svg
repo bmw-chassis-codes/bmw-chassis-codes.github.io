@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="12" fill="#111318"/>
+<rect x="6" y="18" width="52" height="28" rx="4" fill="none" stroke="#e8e9eb" stroke-width="3"/>
+<circle cx="13" cy="25" r="2.2" fill="#e8e9eb"/><circle cx="51" cy="25" r="2.2" fill="#e8e9eb"/>
+<circle cx="13" cy="39" r="2.2" fill="#e8e9eb"/><circle cx="51" cy="39" r="2.2" fill="#e8e9eb"/>
+<text x="32" y="39" font-family="monospace" font-weight="bold" font-size="17" fill="#f5c518" text-anchor="middle">E30</text>
+</svg>

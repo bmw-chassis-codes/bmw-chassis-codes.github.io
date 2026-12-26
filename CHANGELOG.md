@@ -3,6 +3,29 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (later)
+- Re-audit fixes from an outside source, verified before import: silent
+  no-op corrections landed (Isetta, E3 Bavaria, E21 320/6, G06 split,
+  3.0 CSL manual, M4/M2 CS production), 33 merged rows split, counts
+  103 generations / 1,350 trims / 189 prototypes. Overlay-key assertion
+  added (56 orphans → 0).
+- All 187 truncated photo-credit links repaired (hash-verified against
+  hosted files); Zagato Roadster and E23 735i Touring photos added;
+  Pandem V2 back to NO PHOTO with link-out. Hosted photos remain 100%
+  freely licensed; NO PHOTO rows keep link-outs.
+- Prices: 32 missing filled sourced, coachbuilt totals sum as printed,
+  M1 leads with German launch price.
+- Code/usability: escaping hardened, CSP meta, LPG sort, Back/hash
+  state, factory-only leaks, hero loading placeholder, duplicate clear
+  control removed. Photo filenames now match their actual format.
+- New filters: Browse drivetrain + sort, Engines cylinders/aspiration,
+  Specials maker/sort in every category, Protection armour level, Race
+  championship/era, Prototypes era/type/designer, detail-table
+  drivetrain/gearbox/fuel/price-band.
+- Licence: dataset and code now CC BY-NC 4.0 — use it, cite BMW
+  Chassis Codes as source, non-commercial. Photos remain under their
+  credited owners' licences. New chassis-plate favicon.
+
 ## 2026-12-26
 - Counts: 103 generations / 1,299 trims / 189 prototypes, following an
   outside-source review pass: missing factory variants added (E10
