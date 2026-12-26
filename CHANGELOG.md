@@ -4,6 +4,9 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-25
+- Heckblende rear panels documented per generation (E21 standard,
+  E30/E34/E36 dealer accessories, E31 standard plinth, E32 period
+  aftermarket) with part numbers and sources; search "heckblende".
 - Coachbuilt maker sorter no longer lists Protection armourers;
   armoured coachbuilt rows sit under Protection (and All Specials).
   Series chips rebuild per category instead of keeping stale counts.

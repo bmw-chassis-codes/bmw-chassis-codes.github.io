@@ -2467,6 +2467,20 @@ function openDetail(code,from,skipPush,bodyIdx){
   var dfl=FACTS[code]||[];
   dfbox.innerHTML="";
   if(dfl.length){ dfsec.classList.remove('hidden'); dfl.forEach(function(f){ var li=document.createElement('li'); li.textContent=f; dfbox.appendChild(li); }); } else { dfsec.classList.add('hidden'); }
+  /* Heckblende mentions — genuine BMW/Hella panels only, type stated
+     honestly: standard vs optional filler vs dealer accessory vs
+     period aftermarket. Replica-only generations are not listed. */
+  var HECK={
+   "E21":["Heckblende: after the first few months of production BMW made a black ribbed panel between the taillights standard equipment (51131843090); the earliest cars had a bare rear panel.","https://www.realoem.com/bmw/enUS/showparts?id=1721-EUR-05-1980-E21-BMW-316&diagId=51_0786","RealOEM"],
+   "E30":["Heckblende: BMW offered an optional black rear plate-filler panel for early (51131888450) and facelift (51131961241, Euro plate) cars, and from September 1987 also sold a red reflective Dekor-Heckblende as a dealer accessory (82129401076).","https://www.bimmerworld.com/Body-Aero/Stock-Trim-Accessories/Euro-Rear-License-Plate-Fill-Panel-E30-318i-325i-51131961241.html","BimmerWorld"],
+   "E31":["Heckblende: a plain black rear number-plate plinth between the taillights was standard fitment (51131970231) — not a reflective Dekor-Heckblende, and none was offered.","https://www.lllparts.co.uk/product/51131970231/covering-rear-51131970231","LLLParts"],
+   "E32":["Heckblende: a reflective panel was sold in period for the E32 by Hella (also Airpress/Spangenberg, Euro and US/Japan plate sizes) as an aftermarket accessory — no BMW-catalogued part is documented.","https://www.bimmerforums.com/forum/showthread.php?2462824-Heckblende-for-e32","Bimmerforums"],
+   "E34":["Heckblende: BMW offered a red reflective Dekor-Heckblende as a dealer accessory for the sedan (82129401095; period Hella versions in red and smoked black) — not standard, not M5-specific, and not offered for the Touring.","https://www.lllparts.co.uk/product/82129401095/decorative-rear-trim","LLLParts"],
+   "E36":["Heckblende: the sedan alone was offered a red/amber Dekor-Heckblende as a BMW dealer accessory (82129401295, made by Hella as 8XU 006 987-001); coupé, convertible, Touring and Compact never got one.","http://koedbmw.com/en-dk/product/82129401295","Koed BMW"]
+  };
+  if(HECK[code]){ dfsec.classList.remove('hidden'); var hli=document.createElement('li');
+    hli.innerHTML=HECK[code][0]+' <a href="'+HECK[code][1]+'" target="_blank" rel="noopener">Source: '+HECK[code][2]+'</a>';
+    dfbox.appendChild(hli); }
   var usec=document.getElementById('d-upcoming-sec'), ubox=document.getElementById('d-upcoming');
   var ups=UPCOMING[code]||UPCOMING[key]||null;
   if(ups && !Array.isArray(ups)) ups=[ups];
@@ -7345,7 +7359,7 @@ searchIndex=function(q){
   CARS.forEach(function(c){
     var d=DETAIL[c.code]||DETAIL[c.code.replace("/","-")]||{b:[]};
     var bodies=(d.b||[]).map(function(b){return b[0]+" "+(bodyCategory(b[0])||"");}).join(" ");
-    var hay=c.code+" "+(c.disp||"")+" "+(ALIAS_OF[c.code]||[]).join(" ")+" "+c.car+" "+c.years+" "+bodies+" "+(c.note||"");
+    var hay=c.code+" "+(c.disp||"")+" "+(ALIAS_OF[c.code]||[]).join(" ")+" "+c.car+" "+c.years+" "+bodies+" "+(c.note||"")+((["E21","E30","E31","E32","E34","E36"].indexOf(c.code)>=0)?" heckblende":"");
     var sc=matchScore(hay,tokens);
     if(alias && c.code===alias) sc=Math.max(sc,9);
     if(sc) gens.push({c:c,sc:sc});
@@ -7798,6 +7812,13 @@ function estimateReason(text){
   if(/approximate/i.test(text)) return "approximate figure";
   return null;
 }
+/* Researched per-row data sources (2026-12-25 hole-fill): ROWSRC maps
+   "CODE|Trim" -> [[label,url],...]; GENSRC maps CODE -> [[label,url],...]
+   for generation-level sources documenting that generation's trims;
+   PROTOSRC maps prototype id -> [[label,url],...]. Every URL verified
+   resolving when recorded; scope stated in research notes. */
+var ROWSRC={}, GENSRC={}, PROTOSRC={};
+function rowSrcList(list){ return (list||[]).map(function(x){ return {label:x[0],url:x[1]}; }); }
 function trimRowInfo(code,r){
   var tp=trimPart(r[0]).trim(), key=code+"|"+tp;
   var note=trimProdFor(code,r[0])||"";
@@ -7805,13 +7826,15 @@ function trimRowInfo(code,r){
             GEARBOX[key]||"",WEIGHT[key]||"",hybridFor(code,r)||"",
             (lpgInfo(r)&&lpgInfo(r).note)||""].join(" ");
   var photo=(r[5]==="Alpina"?alpPhotoFor(code,r[0]):null)||mPhotoFor(code,r[0])||trimPhotoFor(code,r[0]);
-  return {reason:estimateReason(text),sources:srcLinksIn(note),photo:photo};
+  var sources=srcLinksIn(note);
+  if(!sources.length) sources=rowSrcList(ROWSRC[key]).concat(rowSrcList(GENSRC[code]));
+  return {reason:estimateReason(text),sources:sources,photo:photo};
 }
 function protoRowInfo(p){
   var spec=(p.specs||[]).map(function(s){return s.join(" ");}).join(" ");
   var assumedBuilt=!PROTO_BUILT_EXC[p.id]&&!(p.specs||[]).some(function(s){return s[0]==="Built";});
   var reason=estimateReason(spec)||(assumedBuilt?"assumed one-off build count":null);
-  return {reason:reason,sources:[],photo:(p.cu&&p.cu!=="#")?{name:p.cn,url:p.cu}:null};
+  return {reason:reason,sources:rowSrcList(PROTOSRC[p.id]),photo:(p.cu&&p.cu!=="#")?{name:p.cn,url:p.cu}:null};
 }
 function sourceStrip(info,anchor,skipPhoto){
   var h="";
