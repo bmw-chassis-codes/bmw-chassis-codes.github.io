@@ -4,6 +4,21 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-26
+- Freely licensed photos restored for 32 cars that ran NO PHOTO after the
+  licence sweep (52 photos, Wikimedia Commons / Flickr CC / public
+  domain, author + licence credited and linked): 501/502 Baur, 3/15 and
+  3/20 convertibles, 315/1 Roadster and 340 Kombi galleries, 2002 ti
+  Diana, 328 Stromlinie, Alpina A4/B6, AC Schnitzer CLS/XM, G-Power G3M,
+  PTG M3 GT, Z07, CS1, Concept M8 Gran Coupé, 745h, MINI E and others.
+  Where the pictured car is a different variant of the row (E70 X5
+  generation for the M50d, M3 Lightweight for the US M3, current XB7/B7
+  for the upcoming cars, Hamann/Dinan/Manhart base cars), the photo is
+  labelled with what is actually shown. EXIF stripped losslessly; photo
+  packs rebuilt as stored zips (no recompression or downscaling).
+  Remaining NO PHOTO rows keep their "Photos at ..." link-out.
+- Counts: 103 generations / 1,247 trims / 173 prototypes, following an
+  outside-source review pass (missing factory variants and prototypes
+  added, 0-60 basis marked per row, PS-as-hp and price-matching fixes).
 - Photo licence sweep: every hosted photo is now freely licensed
   (Creative Commons / public domain via Wikimedia Commons), credited
   with author + licence and linked to its Commons file page. Cars
