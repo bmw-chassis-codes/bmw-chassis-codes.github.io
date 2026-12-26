@@ -20,14 +20,15 @@ changed anything. Suggested citation:
 
 Photographs are **not** covered by the CC BY-NC 4.0 licence above. Every
 photograph hosted on the site is freely licensed — Creative Commons
-(CC BY, CC BY-SA, or CC0) or public domain, sourced via Wikimedia Commons —
+(CC BY, CC BY-SA, or CC0) or public domain, sourced via Wikimedia Commons or Flickr (CC-licensed originals) —
 and remains the property of its respective photographer or rights holder.
 Each hosted image is shown with a credit naming its author and licence and
-linking to its Wikimedia Commons file page, where the full licence terms are
+linking to its source file/photo page, where the full licence terms are
 stated. Where a photo is licensed CC BY-SA, that licence's share-alike terms
 apply to adaptations of that photo. Cars without a freely licensed photo are
-shown as NO PHOTO with a link to photos at the original source; no
-unlicensed copy is hosted. If you are a rights holder and want an image
+shown as a labelled generated silhouette (NO PHOTO) with a link to photos
+at the original source; silhouettes are drawings, never photographs, and
+no unlicensed copy is hosted. If you are a rights holder and want an image
 corrected, credited differently, or removed, use the correction form on the site.
 
 ## Trademarks and accuracy

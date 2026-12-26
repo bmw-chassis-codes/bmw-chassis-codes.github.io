@@ -3,6 +3,54 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (MINI Race, silhouettes, verified corrections)
+
+- MINI motorsport: 15 Race rows added to the MINI specials index
+  (136 → 151 entries; shortcut total 159 → 174) with a Race
+  category chip/filter (#view=mini&specials=1&cat=race): BMC works
+  Cooper S Monte Carlo car, X-raid ALL4 Racing / JCW Rally / JCW
+  Buggy / Rally Plus / Rally 3.0i, Prodrive JCW WRC (R60-based) and
+  S2000/RRC, MINI Challenge R53/R56/F56, JCW Coupé Endurance,
+  Dayraut Pikes Peak (privateer), JCW Team TC America and the
+  private electric LRT NXT1. Specs and multiple sources per row;
+  18 freely licensed photos hosted with author + licence credits
+  linked (7 rows), the other 8 rows NO PHOTO with link-outs.
+- Silhouettes: every NO PHOTO row site-wide (BMW, MINI, Rolls-Royce,
+  including the new Race rows) now shows a generated, body-style
+  SVG silhouette (sedan/wagon/coupé/convertible/SUV/hatch/van/
+  truck/race buggy/rally and more) labelled "Silhouette — no
+  licensed photo yet", with the link-out and credit kept. Inline
+  SVG only, theme-aware; never presented as a photo.
+- Verified corrections: production notes re-keyed (1M Coupé, E28/E34
+  M5 combined totals, M4 GTS, M3 CS, M4 CSL, 3.0 CSL); photo swaps
+  re-keyed (Alpina XB7 pre-LCI, Z3 M S50/S52) and dead non-free
+  credit assignments removed; prices corrected (E84 xDrive28i N52
+  €41,500 Germany 2009/Europe only, E65 730i M54 €61,500 March
+  2003, F30 316i €28,500 November 2012, E21 DM 15,330 moved to the
+  four-cylinder 320 with 320/6 at DM 18,950 approximate, F15 25d
+  split with sDrive25d (N47) added at €52,100 and xDrive25d (N47)
+  at €54,700, E83 X3 2.5i/3.0i launch prices restored); M3 CS
+  Touring Limited tag/markets fixed; invented NK 2000 C total
+  deleted; Spicup designer corrected to Marcello Gandini (Bertone),
+  roof idea Enzo Cingolani; Nazca built count corrected to 1;
+  Carrozzieri Italiani sources appended for four prototypes;
+  coverage boundary paragraph added. BMW trim rows 1,350 → 1,351.
+- Polish: Lane-6 filter params preserved across main-filter hash
+  pushes and Lane-6 changes push history (Back restores them);
+  bogus dfuel/mmaker deep links land unfiltered; B58 search count
+  now matches the Engines factory count (42 factory, 69 including
+  conversions/coachbuilt); licence names link to their Creative
+  Commons deeds in the footer and per-photo credits; footer
+  CC BY-NC wording corrected (cite + indicate changes, photos under
+  their own licences); photo sourcing wording corrected to
+  Wikimedia Commons or Flickr; og:image absolute with corrected
+  alt; root favicon.ico and apple-touch-icon.png added.
+- Photo packs rebuilt with correct member extensions (1,033 members
+  renamed .webp → .jpg/.png to match their actual bytes; stored
+  uncompressed as before, PACK_INDEX regenerated and verified).
+  Overlay-key checker fixed and extended (TRIMPROD, PHOTO_SWAP,
+  PHOTO_LINKOUT body/upcoming) — 0 orphans.
+
 ## 2026-12-26 (MINI/Rolls specials shortcut)
 - MINI and Rolls-Royce sections now carry a header hyperlink —
   "Coachbuilt, specials & prototypes" (MINI 159 entries, Rolls-Royce
@@ -261,7 +309,7 @@ Newest first.
   (the old pages.dev copy is frozen and no longer updated).
 - Coachbuilt and Tuners & Kits can now be filtered by maker brand and
   sorted Brand A–Z, same as Protection and Race.
-- Added a corrections contact (sigh@muse.ai), an estimates/accuracy
+- Added a corrections contact (now the on-site correction form), an estimates/accuracy
   note, and a license: all rights reserved on the compiled dataset and
   code; photos remain their credited photographers'/rights holders'.
 
