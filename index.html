@@ -502,6 +502,59 @@
   .correction-submit{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800}
   .correction-cancel{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700}
   .correction-error{color:var(--accent);font-weight:700;min-height:1.4em}
+
+  /* Mobile overflow fix (2026-12-26): long pills/chips wrap instead of
+     clipping at the right edge (body-style pill on related-brand detail
+     pages was white-space:nowrap and ran off a 390px screen). */
+  html,body{overflow-x:clip}
+  img{max-width:100%}
+  a{overflow-wrap:break-word}
+  .specline{min-width:0;max-width:100%}
+  .specseg{white-space:normal;max-width:100%;overflow-wrap:break-word;border-radius:16px;line-height:1.35}
+  .specline b{white-space:normal}
+  .pill,.limtag,.alptag,.emwtag,.uptag,.prototag,.fvtag,.facttag,.cbtag,.lpgtag,.prottag,.racetag,.fueltag,.mtag,.engchip,.estbadge,.brandtag,.years,.gyears,.rphoto .genlabel{max-width:100%;white-space:normal;overflow-wrap:break-word;line-height:1.3}
+  .photo .badge,.gphoto .badge{max-width:calc(100% - 24px);white-space:normal;overflow-wrap:break-word;line-height:1.3}
+  .photo .pos{max-width:45%;white-space:normal;overflow-wrap:break-word;line-height:1.3;text-align:right}
+  .seriesfilter,.jump-pills,.densitytoggle,.disclaimer-toc,.rowsrc,.rowsrc-inline,.engcontrols,.code-row,.gcode-row,.rhead,.enghead,.engsubhead,.listhead{flex-wrap:wrap;min-width:0;max-width:100%}
+  .seriesfilter button,.jump-pills button,.densitytoggle button,.disclaimer-toc a,.walltoggle,.clearfilters,.backbtn,.galbtn,.bodycard .bopen,.detailbtn,.pnbtn{max-width:100%;white-space:normal;overflow-wrap:break-word;height:auto;line-height:1.3}
+  .viewtoggle{max-width:100%}
+  .viewtoggle button{min-width:0;overflow-wrap:break-word;line-height:1.15}
+  @media(max-width:640px){.viewtoggle button{white-space:normal}}
+  .credit,.gcredit,.gsrc,.rowsrc,.related-src,.bodycard .bcredit,.upcredit,.vcredit,.engnote,.methodnote,.note,.detail,.gnote,.row .rm,.row .rmeta{overflow-wrap:break-word;min-width:0}
+  .code,.car,.gcode,.gcar,.upname,.protocard .pname,.enghead .ecode,.engsubhead .ecode{overflow-wrap:break-word;min-width:0}
+  .protocard>span{min-width:0}
+  .bodygrid,.salesgrid,.related-gallery{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+  .salesgrid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+  .related-table-wrap{max-width:100%;-webkit-overflow-scrolling:touch}
+  .engwrap{max-width:100%}
+  /* iOS focus zoom: every text-entry control at least 16px */
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px;max-width:100%}
+  .searchwrap input{font-size:17px}
+  .wallsearch{font-size:16px}
+  .engcontrols select{font-size:16px}
+  /* Gallery dots: 44px touch targets that wrap instead of clipping
+     past 7 photos; the visible dot stays 11px, centred in the target. */
+  .vdots{flex-wrap:wrap;max-width:100%}
+  .vdots button{width:44px;height:44px;min-width:44px;min-height:44px;background:transparent;position:relative;flex:none}
+  .vdots button::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:999px;background:#3a4350;transform:translate(-50%,-50%)}
+  .vdots button[aria-current="true"]{background:transparent}
+  .vdots button[aria-current="true"]::after{background:#fff}
+  /* Methodology info button: full 44px target, no circle spill */
+  .infobtn{width:44px;height:44px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+  /* iPad-width trim tables: stacked rows instead of crushed columns */
+  @media(max-width:980px){
+    table.eng,table.eng tbody,table.eng tr,table.eng td{display:block;width:100%}
+    table.eng thead{display:none}
+    table.eng tr{padding:8px 0;border-top:1px solid var(--line)}
+    table.eng tr:first-child{border-top:0}
+    table.eng td{border-top:0;padding:3px 12px;overflow-wrap:break-word}
+    table.eng td.num{white-space:normal}
+    table.eng td.num::before{content:attr(data-l) ": ";color:var(--muted);font-weight:600}
+    table.eng td.fuel::before{content:""}
+    table.eng td.price{min-width:0;max-width:100%}
+    table.eng td.engname{font-size:16px;padding-top:6px;position:sticky;top:var(--jump-h,58px);z-index:3;background:var(--surface);box-shadow:0 1px 0 var(--line);padding-bottom:6px}
+  }
+  .vtitle{min-width:0;overflow-wrap:break-word}.vcount{max-width:40%;white-space:normal;text-align:right}.row .ryears{max-width:100%;white-space:normal}
 </style>
 </head>
 <body>
@@ -528,7 +581,7 @@
     </section>
   </header>
 
-  <div class="searchwrap"><input id="global-search" type="search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" placeholder="Search code, model, engine or prototype — try F80, B58, R56, Phantom, Goldfisch" aria-label="Search generations, trims, engines and prototypes" autocomplete="off"><div id="search-results" class="search-results hidden" role="listbox"></div></div>
+  <div class="searchwrap"><input id="global-search" type="search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" placeholder="Search F80, B58, R56, Phantom…" aria-label="Search generations, trims, engines and prototypes" autocomplete="off"><div id="search-results" class="search-results hidden" role="listbox"></div></div>
   <nav class="viewtoggle" role="tablist" aria-label="View">
     <button role="tab" id="tab-era" aria-selected="true" aria-controls="view-era" onclick="showView('era')">Browse</button>
     <button role="tab" id="tab-engines" aria-selected="false" aria-controls="view-engines" tabindex="-1" onclick="showView('engines')">Engines</button>
@@ -9353,7 +9406,11 @@ window.openTrimGallery=openTrimGallery;
         var noteEl=document.getElementById('gridempty');
         showView('era');
         if(noteEl){ noteEl.textContent='No generation matches “'+codePart+'” — check the code (for example F30, E46, NA0) or browse below.';
-          noteEl.classList.remove('hidden'); }
+          noteEl.classList.remove('hidden'); noteEl.setAttribute('role','alert');
+          /* Invalid-link message must land in view, not screens down.
+             Re-show after the grid render toggles #gridempty hidden. */
+          setTimeout(function(){ noteEl.classList.remove('hidden');
+            try{ noteEl.scrollIntoView({block:'center'}); }catch(e){} },0); }
         try{ history.replaceState(history.state,'',location.pathname+location.search); }catch(e){}
         return;
       }
@@ -10840,7 +10897,7 @@ function labelledSelect(box,id,label,onChange){
   var st=el("style"); st.id="l6-css";
   st.textContent=".l6controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 14px}"
     +".l6field{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14.5px}"
-    +".l6field select{font:inherit;font-weight:700;font-size:15px;min-height:44px;max-width:min(78vw,340px);padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}"
+    +".l6field select{font:inherit;font-weight:700;font-size:16px;min-height:44px;max-width:min(78vw,340px);padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}"
     +".l6hint{flex-basis:100%;font-size:13.5px;color:var(--muted);margin:0;font-weight:600}"
     +"@media(max-width:640px){.l6field{flex:1 1 100%}.l6field select{flex:1;max-width:none}}";
   document.head.appendChild(st);
@@ -11760,7 +11817,7 @@ function relInjectCss(){
     +".rel-era button{flex:1 1 150px;min-height:48px;font-size:15px}"
     +".rel-sortrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:2px 0 14px}"
     +".rel-sortrow label{font-weight:700;font-size:14.5px}"
-    +".rel-sortrow select{font:inherit;font-weight:700;font-size:15px;min-height:44px;max-width:min(78vw,380px);padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}"
+    +".rel-sortrow select{font:inherit;font-weight:700;font-size:16px;min-height:44px;max-width:min(78vw,380px);padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}"
     +".rel-sortrow .clearfilters{margin:0}"
     +"@media(max-width:640px){.rel-era button{flex:1 1 28%;padding:10px 6px;font-size:13.5px}"
     +".rel-sortrow label{flex:1 1 100%}.rel-sortrow select{flex:1;max-width:none}}";

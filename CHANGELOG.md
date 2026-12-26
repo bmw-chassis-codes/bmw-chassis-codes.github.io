@@ -3,6 +3,18 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (mobile text cutoff fix)
+- Long pills/chips (body-style, spec, tag, badge, photo badge/position)
+  now wrap within the screen instead of clipping at the right edge on
+  mobile; chip/filter/jump rows wrap, long links and credits break,
+  and the page no longer scrolls sideways.
+- Gallery dots keep 44px touch targets and wrap past 7 photos;
+  methodology info button is a full 44px target; search placeholder
+  shortened so the examples fit; every text-entry control is at
+  least 16px (no iOS focus zoom); an invalid deep link now shows its
+  "no generation matches" message in view; trim tables stack instead
+  of crushing at iPad widths.
+
 ## 2026-12-26 (MINI/Rolls deep data, specials, engine pages, correction form)
 - Every MINI trim row (129 BMW-era + 39 classic) and Rolls-Royce trim
   row (67, plus 10 coachbuild and 6 EX/concept cars) now carries deep
