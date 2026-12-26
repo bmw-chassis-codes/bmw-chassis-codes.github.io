@@ -11,4 +11,4 @@ See [LICENSE.md](LICENSE.md): dataset and code are CC BY-NC 4.0 — use them fre
 just cite BMW Chassis Codes as your source with a link. Photos belong to
 their credited photographers/rights holders under their own licences.
 Some numbers are estimates and may be incorrect — corrections to
-sigh@muse.ai.
+the correction form on the site.

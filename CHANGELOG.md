@@ -3,6 +3,57 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (MINI/Rolls deep data, specials, engine pages, correction form)
+- Every MINI trim row (129 BMW-era + 39 classic) and Rolls-Royce trim
+  row (67, plus 10 coachbuild and 6 EX/concept cars) now carries deep
+  engine/performance fields: engine code, displacement, aspiration,
+  compression, power PS/hp and torque with rpm (overboost separated),
+  gearbox (ratios/final drive where documented), drivetrain, weight
+  with basis, acceleration with 0–60 mph vs 0–100 km/h basis, top
+  speed (governed/limited where stated) and economy/emissions with
+  cycle. Gaps stay blank, conflicts are flagged in place, Estimate
+  badges and per-row sources throughout. Corrections applied include
+  R50 figures (181 km/h, 9.1 s, 13.5 s), F54/F60 JCW 350 Nm and
+  Cooper SD 400 Nm, Phantom VII 453 bhp with Coupé 250 km/h governed,
+  Ghost/Wraith/Dawn torque uprates, Aviator/Waterspeed 35 each and
+  Phantom Zenith 50 total, and Ghost II's gearbox variant labelled
+  unverified (no 8HP90 assertion).
+- New specials indexes: MINI specials & editions (136 entries —
+  factory, labelled regional/export, designer one-offs and labelled
+  third-party; thin/unverified export rows excluded and stated) and
+  Rolls-Royce Bespoke (118 publicly named entries — factory,
+  labelled regional, and labelled dealer/retailer/third-party).
+  Rows without a verified freely licensed photo are NO PHOTO with a
+  link-out; no unverified photo is hosted. Prices show period price
+  with period dollars and today's money on the site FX/CPI tables.
+- Engine pages: MINI and Rolls-Royce have no engines tab — clicking
+  an engine code on a trim row opens a hidden, deep-linkable engine
+  page (#view=engine&brand=mini&code=B48A20) with specs and every
+  application linking back. BMW keeps its Engines tab, and BMW
+  engine codes are now clickable everywhere they appear (trim rows,
+  generation detail, Specials/Engines lists, search) to the filtered
+  Engines view.
+- Header cleaned up: the intro/estimate blurb is gone (methodology
+  covers it); the only header line is "So if you spot something
+  incorrect tell us HERE", opening an in-site correction form (your
+  email, your name, what we got wrong, supporting evidence, page/row
+  prefilled) that emails the maintainer through a form relay — no
+  email address is displayed anywhere on the site. Licence,
+  photo-credit and non-affiliation notes live in the footer.
+- Counts: BMW unchanged (103 generations / 1,350 trims / 189
+  prototypes); MINI 21 BMW-era + 9 classic generations, 168 trims,
+  23 concepts, 136 specials; Rolls-Royce 8 generations, 67 trims,
+  10 coachbuild, 6 EX/concepts, 118 Bespoke. Not deployed in this
+  change; the correction relay still needs its one-time activation
+  alias before submissions deliver.
+
+## 2026-12-26 (photos visible without JS gating)
+- Removed the opacity gate that kept loaded photos invisible until a
+  script added a ready class (stuck "Loading photo" / black slabs on
+  iPhone Chrome/WebKit). Photos now render by default; MINI and
+  Rolls-Royce images use plain image sources instead of script
+  hydration, and were resized to a 1600px maximum for faster loading.
+
 ## 2026-12-26 (photo loader fix, site-wide)
 - Generation hero photos load again everywhere (Browse, List, detail
   hero, Engines and Specials "generation shown" rows, body-style lead

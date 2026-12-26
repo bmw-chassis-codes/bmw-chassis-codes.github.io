@@ -28,7 +28,7 @@ stated. Where a photo is licensed CC BY-SA, that licence's share-alike terms
 apply to adaptations of that photo. Cars without a freely licensed photo are
 shown as NO PHOTO with a link to photos at the original source; no
 unlicensed copy is hosted. If you are a rights holder and want an image
-corrected, credited differently, or removed, email sigh@muse.ai.
+corrected, credited differently, or removed, use the correction form on the site.
 
 ## Trademarks and accuracy
 
@@ -37,4 +37,4 @@ of their respective owners. This is an unofficial enthusiast reference, not
 affiliated with or endorsed by BMW AG, MINI or Rolls-Royce Motor Cars, compiled from public sources. Some figures — production totals,
 prices, performance numbers, and conversion costs — are estimates and are
 labeled as such where they appear; others may simply be wrong despite
-checking. Corrections are welcome at sigh@muse.ai.
+checking. Corrections are welcome via the correction form on the site.
