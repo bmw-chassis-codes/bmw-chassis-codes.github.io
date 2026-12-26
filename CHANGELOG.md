@@ -4,6 +4,9 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-25
+- Accessibility/hygiene pass: descriptive alt text on Specials and
+  prototype rows, referrer policy, unambiguous copyright line
+  (dataset/code vs credited photos), pre-deploy audit gate.
 - Site moved to GitHub Pages: https://bmw-chassis-codes.github.io/
   (the old pages.dev copy is frozen and no longer updated).
 - Coachbuilt and Tuners & Kits can now be filtered by maker brand and
