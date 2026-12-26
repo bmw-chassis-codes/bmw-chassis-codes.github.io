@@ -4,6 +4,9 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-25
+- Coachbuilt maker sorter no longer lists Protection armourers;
+  armoured coachbuilt rows sit under Protection (and All Specials).
+  Series chips rebuild per category instead of keeping stale counts.
 - Per-row source links on every trim/Specials/prototype row (real
   recorded source where one exists, honest Methodology link where
   not — no fabricated citations) and amber Estimate badges with
