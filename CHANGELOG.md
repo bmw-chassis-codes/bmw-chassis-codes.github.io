@@ -4,6 +4,11 @@ Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
 ## 2026-12-25
+- Prices: "in period dollars" wording (same number) plus CPI-U
+  inflation-adjusted "in today's money" beside it.
+- Source-link visibility fixed: Browse cards list Data sources,
+  header note unhidden, and a script bug that killed per-row source
+  strips on generations with prototypes is fixed.
 - Per-row sources deep-dive: trims with a real source 313 → 1,017
   of 1,226; prototypes 0 → 170 of 171; Specials 498 of 555 with
   zero methodology-only rows. Remaining holes documented.
