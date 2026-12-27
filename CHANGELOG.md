@@ -3,6 +3,18 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (silhouette top curves)
+
+- NO PHOTO silhouettes redrawn so each car's top curve is traced
+  from its real proportions: true length/height aspect (the old
+  vertical exaggeration is gone), realistic beltline, cowl and
+  windscreen rake, roof arc, C-pillar and deck per body type and
+  era, glasshouse inset from the curve, subtle wheels in real
+  wheelbase positions. E30 reads boxy, 850CSi wedgy, Phantom
+  formal, MINI upright — recognisable from the outline alone.
+  Still labelled "Silhouette — no licensed photo yet" with
+  link-outs kept.
+
 ## 2026-12-26 (silhouette logo restyle)
 
 - NO PHOTO silhouettes restyled to a premium logo look: white
