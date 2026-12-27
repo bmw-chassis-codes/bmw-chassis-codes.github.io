@@ -3,6 +3,22 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-27 (weight fill)
+
+- Weight column filled for 615 more trim rows, basis
+  stated exactly as sourced on every row (DIN, EU, kerb,
+  curb and aggregator labels kept distinct, never
+  converted or stripped). Weighted rows 32 to 647 of
+  1,352; dashed 1,320 to 705. Coachbuilt and LPG rows
+  remain mostly dashed, as do rows whose weight is
+  genuinely unpublished.
+- Corrections: F30 M3 1,595 kg is the EU figure, not
+  DIN (now 1,520 kg DIN / 1,595 kg EU manual, DCT
+  figures added); E36 M3 3.0 North America now carries
+  its US curb weight instead of the European string;
+  Alpina B3 Bi-Turbo (E90) and B3 (F30) weights
+  corrected to per-body figures on spot-check.
+
 ## 2026-12-27 (data-holes fills, merged-row splits)
 
 - 30 sourced period prices added (11 historic, 16 modern,
