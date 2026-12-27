@@ -3,6 +3,19 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (silhouettes traced from side photos)
+
+- NO PHOTO silhouettes are now traced from a real side-profile
+  photograph of each car: the outline and top curve (bonnet,
+  windscreen, roof, deck) follow the actual car, rendered as a
+  bright contour over a dark body, like light catching the top
+  of the car. 378 traced profiles: every BMW generation, MINI
+  and Rolls-Royce generation/concept/coachbuild, NO PHOTO
+  prototypes and specials, and Touring/convertible/coupé body
+  variants. Reference photos were used for tracing only and
+  are not hosted; hosted photos remain 100% freely licensed,
+  silhouettes still labelled with link-outs kept.
+
 ## 2026-12-26 (silhouette top curves)
 
 - NO PHOTO silhouettes redrawn so each car's top curve is traced
