@@ -3,6 +3,26 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (broken NO PHOTO link-outs repaired)
+
+- Every NO PHOTO link-out was checked: 745 entries /
+  472 unique URLs. No hard 404s, but 25 BMW Group PressClub
+  links now redirect to Newsroom homepages, one link pointed
+  at the wrong car entirely (M2 CSL prototype to a Toyota
+  article), one returned a server error, and the rest were
+  bot-walled or unreachable.
+- 69 link-outs replaced with verified live pages showing
+  exterior photos of the exact car (33 BMW, 21 MINI,
+  15 Rolls-Royce): exact-edition galleries, original
+  photosets and manufacturer/builder pages where they exist.
+  The one PressClub link that migrated to the Newsroom
+  correctly was kept.
+- Seven rows keep their existing link because no live
+  exact-car exterior page could be verified (Dinan S1 M3,
+  E24 convertible conversions, Turbosteamer, Kelleners M3,
+  ammonia Isetta, E23 V12 prototype, Ghost Home of
+  Rolls-Royce Collection). No hosted photos or counts changed.
+
 ## 2026-12-26 (link-outs go to the original photoset)
 
 - Where a NO PHOTO link-out went to a news/aggregator article
