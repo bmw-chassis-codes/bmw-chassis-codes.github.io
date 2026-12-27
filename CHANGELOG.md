@@ -3,6 +3,25 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (licensed photos: outside-source leads verified)
+
+- Photo leads from an outside source were verified one by one
+  against Wikimedia Commons (file exists, licence, author,
+  exact car) before hosting. Most were already hosted correctly.
+- Newly hosted, credited: 319 Cabriolet, 319/1 Roadster,
+  base 501 and 502 sedans, 2002 Turbo, MINI Ray, John Cooper
+  LE 40, Cooper S Works LE40 conversion, MINI JCW Challenge
+  R56, and Cooper Sports LE shown by its Japanese BSCC Limited
+  sister edition (labelled).
+- E3 2800 photo replaced: the previous car had an undisclosed
+  M5 engine swap. G05 X5 Protection pre-LCI row relabelled:
+  the hosted photo is the LCI car. Alpina B2 (E9) has no freely
+  licensed photo; exterior link-out added.
+- Rejected: Baur TC1 for plain 320/6 (convertible conversion,
+  already on its own row), E12 Alpina B2 for the E9 row,
+  F56 Challenge car for the R56 row, Mini 40 anniversary
+  editions for John Cooper LE 40, Kensington (none found).
+
 ## 2026-12-26 (stale prototype/M photo cards fixed)
 
 - The prototype and M lists were first built before the
