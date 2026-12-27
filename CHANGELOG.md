@@ -3,6 +3,44 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (link-outs go to the original photoset)
+
+- Where a NO PHOTO link-out went to a news/aggregator article
+  about a car, it now goes to the original photoset where one
+  could be verified: 71 replacements (34 BMW, 24 MINI,
+  13 Rolls-Royce) out of 166 news-article link-outs checked.
+- BMW examples: Manhart/AC Schnitzer/dÄHLer/Lumma official car
+  pages instead of tuning-news coverage, the Dinan Signature 2
+  Z8's original dealer listing instead of a for-sale blog post,
+  BMW newsroom/PressClub releases for the Concept M5, iX Flow,
+  Iconic Lights, X5 Le Mans and both M3 Pick-ups, and BMW Classic
+  reels for the E38 M7/L7 and Beamer 2K2 prototypes.
+- MINI special editions now link BMW Group PressClub press kits/
+  photos instead of MotoringFile/MotorTrend coverage; Rolls-Royce
+  Bespoke cars link the Rolls-Royce newsroom/PressClub release or
+  the original charity/auction page where a live original exists
+  (pre-2016 pressclub originals are dead, so six link the
+  press-release photoset as reproduced, labelled as such).
+- Rows where the article is itself the original photography, the
+  builder is defunct, or no exact-car original could be verified
+  keep their article link. Exterior of the exact car required
+  throughout; no hosted photos or counts changed.
+
+## 2026-12-26 (3/15 tank silhouette levelled)
+
+- The 3/15 Panzerattrappe (tank mock-up) silhouette was doing a
+  stoppie: traced from a three-quarter reference photo, its rear
+  hull contact sat 88/1000 above the front, so the rear of the hull
+  floated above the ground line. Perspective-corrected the lower
+  rear hull down to ground contact (both contacts now at the ground
+  line, hull top and sill level — a plain rotation would have
+  sloped the hull).
+- Re-audited all 29 pre-war D-generation/variant traces for tilt:
+  every one level (contact asymmetry at most 0.74 degrees); the
+  tank was the only pre-war outlier, missed by the earlier tilt
+  pass because its lifted rear contact fell below that pass's
+  detection threshold.
+
 ## 2026-12-26 (NO PHOTO link-outs land on exterior photos)
 
 - Audited all 744 NO PHOTO link-outs (373 trim, 89 prototype, 1 body,
