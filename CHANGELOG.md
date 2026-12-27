@@ -3,6 +3,17 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (stale prototype/M photo cards fixed)
+
+- The prototype and M lists were first built before the
+  photo-licence overlay removed unlicensed photos, so 80 list
+  cards still pointed at image files that are not hosted —
+  including the 2023 Concept Touring Coupe (Z4 shooting
+  brake), whose detail page correctly showed NO PHOTO +
+  silhouette while its list card showed a broken image.
+- Those lists are now rebuilt after every overlay has run;
+  NO PHOTO prototypes show their silhouette in the list too.
+
 ## 2026-12-26 (broken NO PHOTO link-outs repaired)
 
 - Every NO PHOTO link-out was checked: 745 entries /

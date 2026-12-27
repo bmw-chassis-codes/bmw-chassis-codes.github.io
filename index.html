@@ -13852,6 +13852,13 @@ var CORRECTION_ENDPOINT_ID="f49a5db922cdb18babc772c8e889ae48"; /* ACTIVATION: se
 })();
 
 /* init */
+/* Lists were first built before the photo-removal overlay nulled
+   unlicensed prototype/M photos, leaving stale <img> cards pointing
+   at files that are not hosted (e.g. Concept Touring Coupe).
+   Rebuild them now that every overlay has run. */
+try{ buildProtoList(); }catch(e){}
+try{ buildMIndex(); }catch(e){}
+try{ buildList(); }catch(e){}
 buildSearch();
 declutter();
 collapseWalls();
