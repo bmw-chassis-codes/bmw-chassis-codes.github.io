@@ -3,6 +3,15 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (silhouette logo restyle)
+
+- NO PHOTO silhouettes restyled to a premium logo look: white
+  flowing roofline/bonnet stroke on a dark card (both themes),
+  black glasshouse cutout, body fading into a ground shadow, no
+  clipart wheels or door/handle detail. The 390 per-model
+  profiles and proportions are unchanged; still labelled
+  "Silhouette — no licensed photo yet" with link-outs kept.
+
 ## 2026-12-26 (per-model silhouettes)
 
 - NO PHOTO silhouettes are now drawn per model, not generic

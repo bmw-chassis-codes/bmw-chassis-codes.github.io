@@ -558,9 +558,14 @@
 
   /* Generated silhouette placeholders (NO PHOTO rows): inline SVG only,
      theme-aware via currentColor/CSS variables, never a fake photo. */
-  .silhouette-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;min-height:64px;background:var(--surface2);color:var(--muted);border-radius:inherit;overflow:hidden;text-align:center;box-sizing:border-box;padding:6px}
-  .silhouette-wrap svg.silhouette{display:block;width:100%;max-width:340px;height:auto;flex:0 1 auto;color:var(--muted)}
-  .silhouette-label{display:block;font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1.25;color:var(--muted);text-align:center}
+  /* Logo-style restyle: white flowing outline +
+     black glasshouse on a dark card in BOTH themes; lower body fades
+     into a ground shadow, no clipart wheels/detail clutter. */
+  .silhouette-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;min-height:64px;background:radial-gradient(120% 130% at 50% 32%,#2b2e33 0%,#141518 55%,#0a0b0d 100%);color:#f4f4f0;border-radius:inherit;overflow:hidden;text-align:center;box-sizing:border-box;padding:6px}
+  .silhouette-wrap svg.silhouette{display:block;width:100%;max-width:340px;height:auto;flex:0 1 auto;color:#f4f4f0}
+  .silhouette-label{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.25;color:rgba(244,244,240,.52);text-align:center}
+  .silhouette-wrap svg .sil-detail *{stroke:rgba(244,244,240,.32)!important;fill:rgba(244,244,240,.22)!important}
+  .silhouette-wrap svg .sil-pillars *{stroke:rgba(244,244,240,.55)!important;fill:rgba(244,244,240,.45)!important}
   .thumb .silhouette-wrap,.rphoto .silhouette-wrap,.gphoto .silhouette-wrap{min-height:0;padding:4px}
   .thumb .silhouette-label,.rphoto .silhouette-label{font-size:9px}
   .silhouette-thumb{width:76px;height:50px;margin:0 0 6px;border-radius:6px}
@@ -1405,23 +1410,42 @@ function silDraw(p){
 }
 function silhouetteSVG(name,hint,cls){
   var p=silParams(name,hint),s=silDraw(p);
+  /* Minimal logo detail: drop door cuts/handles/character lines/lamps
+     (var(--surface)/blue/red elements); keep shape cues (wing, cage,
+     fenders, flares, grille sliver). */
+  s.extra=(s.extra||"").replace(/<(path|circle|ellipse|rect)[^>]*(?:var\(--surface\)|var\(--blue-text\)|#b03a2e)[^>]*\/>/g,"");
   var label="Silhouette of "+(name||"car")+" — no licensed photo yet (NO PHOTO)";
-  var uid="silclip"+(++_silUid);
-  var wheels=s.wheels.map(function(wd){
-    return '<circle cx="'+wd[0].toFixed(1)+'" cy="'+(124-wd[1]).toFixed(1)+'" r="'+wd[1].toFixed(1)+'" style="fill:var(--ink)"/>'
-      +'<circle cx="'+wd[0].toFixed(1)+'" cy="'+(124-wd[1]).toFixed(1)+'" r="'+Math.max(5,wd[1]*0.45).toFixed(1)+'" style="fill:var(--surface)"/>'
-      +'<circle cx="'+wd[0].toFixed(1)+'" cy="'+(124-wd[1]).toFixed(1)+'" r="2.6" fill="currentColor"/>';
-  }).join("");
+  var uid="sil"+(++_silUid);
+  /* Logo-style rendering of the same per-model profile: bright flowing
+     top contour (stroke gradient fades down the flanks), black
+     glasshouse cutout, body fill dissolving into a ground shadow.
+     No wheels — the reference look is pure roofline/bonnet stroke. */
   return '<span class="silhouette-wrap'+(cls?" "+cls:"")+'" role="img" aria-label="'+esc(label)+'">'
     +'<svg class="silhouette" viewBox="0 0 320 140" aria-hidden="true" focusable="false">'
-    +'<defs><clipPath id="'+uid+'"><path d="'+s.body+'"/></clipPath></defs>'
-    +'<path d="'+s.body+'" fill="currentColor" opacity=".84"/>'
-    +'<g clip-path="url(#'+uid+')">'
-    +(s.glass?'<path d="'+s.glass+'" style="fill:var(--surface)" opacity=".92"/>':"")
-    +(s.pillars||"")+(s.extra||"")
+    +'<defs>'
+    +'<clipPath id="'+uid+'c"><path d="'+s.body+'"/></clipPath>'
+    +'<linearGradient id="'+uid+'f" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="#ffffff" stop-opacity=".14"/>'
+    +'<stop offset=".55" stop-color="#ffffff" stop-opacity=".07"/>'
+    +'<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
+    +'<linearGradient id="'+uid+'s" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="#ffffff" stop-opacity="1"/>'
+    +'<stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/>'
+    +'<stop offset=".78" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
+    +'<radialGradient id="'+uid+'g" cx=".5" cy=".5" r=".5">'
+    +'<stop offset="0" stop-color="#ffffff" stop-opacity=".10"/>'
+    +'<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+    +'</defs>'
+    +'<ellipse cx="160" cy="72" rx="150" ry="58" fill="url(#'+uid+'g)"/>'
+    +'<ellipse cx="160" cy="127" rx="132" ry="6" fill="#000000" opacity=".55"/>'
+    +'<path d="'+s.body+'" fill="url(#'+uid+'f)"/>'
+    +'<g clip-path="url(#'+uid+'c)">'
+    +(s.glass?'<path d="'+s.glass+'" fill="#050607" opacity=".94"/>':"")
+    +'<g class="sil-pillars">'+(s.pillars||"")+'</g>'
+    +'<g class="sil-detail">'+(s.extra||"")+'</g>'
     +'</g>'
-    +wheels
-    +'<path d="M8,125 L312,125" stroke="currentColor" stroke-width="2" opacity=".35"/>'
+    +'<path d="'+s.body+'" fill="none" stroke="url(#'+uid+'s)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>'
+    +'<path d="M14,128 L306,128" stroke="#ffffff" stroke-width="1.4" opacity=".22" stroke-linecap="round"/>'
     +'</svg><span class="silhouette-label">Silhouette — no licensed photo yet</span></span>';
 }
 window.silhouetteSVG=silhouetteSVG;
