@@ -3,6 +3,21 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (Dixi silhouette fix + Isetta photos + lazy NO PHOTO sweep)
+
+- The 3/15 Dixi silhouette was a chopped block (segmentation had
+  swallowed the studio background, wheels cut off). Re-traced from a
+  clean side profile; all 23 pre-war traces audited, 7 fixed in all
+  (Dixi, four wrong-facing roadsters/coupés, 328 Colli Volpini blob,
+  326 Gläser quality).
+- Isetta and 600 body/trim rows now show freely licensed photos
+  (14 Commons photos, credited) — the hero and gallery already had
+  them; the body and trim slots were simply never wired.
+- Lazy NO PHOTO sweep: 163 more rows restored from licence-verified
+  Wikimedia Commons photos (134 trim, 11 Alpina, 9 M, all 6 upcoming
+  with the current car labelled as such, 3 prototypes). Engine/market
+  splits sharing one badge photo are labelled in the credit.
+
 ## 2026-12-26 (silhouettes traced from side photos)
 
 - NO PHOTO silhouettes are now traced from a real side-profile
