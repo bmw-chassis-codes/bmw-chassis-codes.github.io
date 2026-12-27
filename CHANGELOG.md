@@ -3,6 +3,23 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (per-model silhouettes)
+
+- NO PHOTO silhouettes are now drawn per model, not generic
+  body-style clipart: each profile uses that car's own factory
+  length / height / wheelbase, cabin position, roof and tail
+  shape, and era cues (pre-war running boards and separate
+  fenders, Hofmeister kink, shark nose, Bangle flame line,
+  floating MINI roof, Rolls-Royce long bonnet and upright
+  grille). Coverage: all 103 BMW generations, 30 MINI and
+  8 Rolls-Royce generations, MINI/Rolls concepts and
+  coachbuild, plus 210 distinctive specials/prototypes mapped
+  individually (hearses, limos, shooting brakes, race cars,
+  one-offs); other rows inherit their base generation's
+  profile with body-variant overrides (Touring, convertible,
+  coupé, LWB, race...). Still labelled "Silhouette — no
+  licensed photo yet" with link-outs kept; never a photo.
+
 ## 2026-12-26 (MINI Race, silhouettes, verified corrections)
 
 - MINI motorsport: 15 Race rows added to the MINI specials index
