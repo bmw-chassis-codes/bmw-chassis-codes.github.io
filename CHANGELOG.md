@@ -3,6 +3,95 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-26 (NO PHOTO link-outs land on exterior photos)
+
+- Audited all 744 NO PHOTO link-outs (373 trim, 89 prototype, 1 body,
+  144 MINI specials, 118 Rolls-Royce Bespoke, 8 MINI concepts,
+  8 Rolls-Royce Coachbuild, 3 Rolls-Royce concepts) and replaced 230
+  that landed on a single interior/detail photo, a search query, a
+  spec/compare page, a generic model page or a dead link with
+  exact-car gallery/article pages showing exterior photos.
+- The E38 M7 prototype now links to a 20-photo exterior gallery of
+  the exact car instead of a single-photo attachment page; dead
+  Asso di Quadri, Z1 Coupé, Concept 5 Series ActiveHybrid and
+  Deep Orange 17 links replaced, and the McLaren F1-engined M5
+  Touring mule gained a link-out (the mule was never shown publicly,
+  so the donor E34 M5 Touring exterior is shown and labelled).
+- 136 MINI special-edition Commons search-query links now go to each
+  edition's own source article/list; 26 Rolls-Royce Bespoke generic
+  Phantom/Ghost/single-file links and 3 Coachbuild links now go to
+  exact-car articles; 18 LPG rows link donor-model exterior photos
+  (kit not visible, labelled) instead of a fuel article.
+- No hosted photos, facts or counts changed. Link-out URLs only.
+
+## 2026-12-26 (silhouette meatball + stoppie fix)
+
+- The 3002 Rally Prototype silhouette was a blob (traced from a
+  front three-quarter photo, aspect 2.16 vs the car's ~3.0, wheels
+  clustered in the middle). Re-traced from a true side profile of a
+  flared-arch 2002 rally car (the 3002 is a 2002 shell with an E9
+  front; no true side photo of the one-off exists) — aspect 3.05,
+  wheels in their arches.
+- All 198 prototype/special/variant traces audited for blob
+  outlines (aspect vs factory length/height, fill, self-intersection,
+  tyre-contact clustering): 37 flagged, 24 re-traced from better
+  side references (ZBF 7er, xActivity, ICE Concept, i3 Urban Suite,
+  X5 Le Mans, Paithon and E32 hearses, Manhart MH8, KlappTop,
+  E46 folding-hardtop, Beamer 2K2, K67, Z18 and others). Where no
+  side photo exists the substitute is recorded in the trace
+  provenance (ZBF 7er, 1500 Michelotti, 501 Pininfarina, E12 and
+  E30 wagons, Manhart base car, diecast 326 Stromlinie / 501
+  hearse, scale-model Glas 1800 GL Kombi).
+- All 378 traces audited for tilt (the E36 5-Door Compact
+  Prototype was nose-down, "doing a stoppie"): 71 traces whose
+  tyre contacts sat at different heights were rotated level so
+  both contacts meet the ground line. After the fix no trace has
+  a contact-height mismatch over 30/1000 of body height.
+- Reference photos were used for tracing only and are not hosted.
+  Counts unchanged: 103 generations / 1,351 trims / 189 prototypes.
+
+## 2026-12-26 (prototype NO PHOTO photo-state fix)
+
+- Opening a NO PHOTO prototype (e.g. the 3002 Rally Prototype,
+  whose period photos are watermarked and not hosted) after a
+  prototype with a hosted photo could leave the previous photo's
+  failed/loading state on the shared detail image, showing
+  "Photo failed to load" over the silhouette. The NO PHOTO branch
+  now clears the previous image, its load timer and pack request.
+- A dead plain-src photo filename (a .jpg removed by the licence
+  sweep, the twin of the dead-.webp case) now shows NO PHOTO with
+  the silhouette and credit/source link instead of a failed-photo
+  slab.
+
+## 2026-12-26 (photo licence audit fixes)
+
+- Corrected the 2002 Vollcabriolet trim credit to the photo
+  actually hosted (nakhon100, CC BY 2.0); repaired 34 truncated
+  Rolls-Royce Wikimedia Commons credit links; spelled out the
+  Commons Attribution licence (any use with attribution) on 41
+  Stricker/M 93 credits; added missing licence versions and
+  fixed an author name.
+- Restored 16 trim-gallery extra photos (rear/interior/second
+  views) that a gallery reset had silently dropped, so their
+  credits render again; removed 8 orphaned hosted files whose
+  credits never rendered (3 from the photo packs, repacked) and
+  an unreferenced root icon of unverified provenance; deleted
+  8 stale non-Commons credit records with no hosted file.
+
+## 2026-12-26 (silhouette wheels sized/spaced per car)
+
+- NO PHOTO silhouette wheels are now sized and spaced per car
+  instead of one near-uniform clamped radius: tyre diameter and
+  rim share come from the car's era, body class and length
+  (pre-war tall skinny wire wheels, tiny-rim Isetta/classic Mini,
+  large modern SUV/Phantom wheels), scaled to the traced body.
+  Wheel centres sit at the traced tyre-contact bumps under each
+  arch (332 of 378 profiles), a single usable bump anchors that
+  wheel with the other placed by the spec wheelbase (20), and
+  missing or centre-clustered bumps fall back to the spec
+  wheelbase/overhang split (26) — never centre-clustered.
+  Wheel bottoms, outline bottom and ground line now align.
+
 ## 2026-12-26 (Dixi silhouette fix + Isetta photos + lazy NO PHOTO sweep)
 
 - The 3/15 Dixi silhouette was a chopped block (segmentation had
