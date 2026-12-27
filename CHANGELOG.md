@@ -3,6 +3,36 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-27 (photo convergence + outside-source audit batch)
+
+- 238 newly hosted freely licensed exact/shown-variant
+  photos (licence+author verified via Wikimedia Commons,
+  EXIF stripped): tuner/Protection leads, 40 MINI
+  specials, first hosted Rolls-Royce Bespoke photos
+  (renderer bug fixed), Goldfisch V16 engine-bay leads,
+  and 168 exact trim photos across BMW/MINI/Rolls-Royce
+  from an outside source's verified list. Interior/person
+  leads replaced with exteriors; Z3 V12 engine bay kept.
+  Wrong-car photos removed (M5 CSL, Nazca M12 gallery
+  moved to Nazca C2).
+- 21 missing trim rows added (China LWB NA6/G68/G18/F35/
+  U12, Alpina GT run-outs, G50 320, G65 X5 40d/M60e;
+  PS converted to hp), 15 row fills, 7 price rows,
+  4 dead price entries deleted, 1 unsupported price
+  dashed. Trims 1,352 to 1,373 of 103 generations;
+  prototypes 189.
+- Fixes: search pinning (plain badge first, no false
+  pin), safe-URL routing, correction form names its
+  relay processor and traps focus, methodology pill,
+  Zagato Roadster cross-link from Specials, Specials
+  definitions match filters, hero power ranges labelled
+  "incl. specials".
+- New: stable row IDs with copyable citations, dataset
+  download (JSON/CSV, CC BY-NC), coverage dashboard,
+  per-row correction/compare tools, lightbox copy
+  attribution, search zero-state, glossary, print
+  stylesheet, keyboard shortcuts, accessibility pass.
+
 ## 2026-12-27 (weight fill)
 
 - Weight column filled for 615 more trim rows, basis
