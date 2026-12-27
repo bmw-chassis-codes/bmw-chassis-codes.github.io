@@ -3,6 +3,34 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-27 (data-holes fills, merged-row splits)
+
+- 30 sourced period prices added (11 historic, 16 modern,
+  3 line-trim fallbacks labelled as such in the price
+  string), including M3 Convertible DM 93,250 (1988),
+  M5 Touring DM 127,650 (1992) and X5/X6 M Competition
+  (S68) US MSRP. Unpriced rows 316 to 287 on the audit
+  basis (splits below add two unpriced variants).
+- Per-row sources added for 25 rows that had none
+  (M50d trio, M3 CS/M4 GTS/M2 CS, X5/X6 M, i8 Coupe,
+  i3 60 Ah, M5 CS, M3 CS/M4 CSL/3.0 CSL, ActiveHybrid 7,
+  sDrive35is, Alpina B7/B6/XD3/XD4 and others);
+  rows with no data source 162 to 137. Prototype sources
+  now 189/189 (Z8 Coupé Prototype, a separate one-off
+  from the 1997 Z07 Concept coupé — both entries stay).
+- Weights with basis stated for 10 rows (M4 GTS, M4 CSL,
+  M3 CS, M2 CS, i3 60 Ah, i4 M50, iX3 50, M3 Sport
+  Evolution, M5 3.8, M3 GT); G-Power G3 CSL V10 gearbox
+  filled (7-speed SMG, secondary listings).
+- Two merged factory rows split by engine/market:
+  F10 523i into N52 2.5L Asia and N53 3.0L Europe
+  (German price stays on the European row), F25
+  sDrive18d into N47 141 hp and B47 148 hp (2012 price
+  stays on the N47 row). The phantom F10 525d (B47 four)
+  row was merged back into the N47 four-cylinder row,
+  which kept that engine for its whole life. Trim rows
+  1,351 to 1,352; overlay-key audit 0 orphans.
+
 ## 2026-12-27 (designer coverage completed honestly)
 
 - Designer field now present on all 103 generations

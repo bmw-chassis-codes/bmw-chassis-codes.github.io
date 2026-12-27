@@ -13893,6 +13893,174 @@ var CORRECTION_ENDPOINT_ID="f49a5db922cdb18babc772c8e889ae48"; /* ACTIVATION: se
   }catch(e){}
 })();
 
+
+/* Data-holes fills: sourced prices, per-row sources, weights and
+   merged-row splits. Prices are exact-key PRICEFILL entries in period
+   currency with market and year; line-trim fallback prices are labelled
+   as such in the price string itself. */
+(function(){
+  function tpOf(r){ return trimPart(r[0]).trim(); }
+  function rowsOf(code){ var d=DETAIL[code]||DETAIL[code.replace("/","-")]||{e:[]}; return d.e||[]; }
+  function key(code,tp){ return code+"|"+tp; }
+  var MAPS=[TRIMNOTE,TRIMPROD2,GEARBOX,WEIGHT,ROWSRC,PRICEFILL,CBPRICE,DRIVE_EXC,HYBRID,MAKER_OVERRIDE,COACHSET,CBODY,ALPPHOTO,TRIMPHOTO];
+  function deleteMaps(code,tp){ MAPS.forEach(function(m){ if(m) delete m[key(code,tp)]; });
+    delete PHOTO_LINKOUT["trim:"+key(code,tp)]; }
+  function split(code,oldTp,reps,priceTp){
+    var e=rowsOf(code),idx=-1,old=null;
+    for(var i=0;i<e.length;i++) if(tpOf(e[i])===oldTp){ idx=i; old=e[i]; break; }
+    if(!old) return;
+    var oldFull=old[0],oldSrc=ROWSRC[key(code,oldTp)],oldPhoto=TRIMPHOTO[key(code,oldTp)];
+    e.splice.apply(e,[idx,1].concat(reps.map(function(x){return x.r;})));
+    reps.forEach(function(x,j){
+      var tp=tpOf(x.r);
+      [TRIMPROD2,DRIVE_EXC,HYBRID,MAKER_OVERRIDE,COACHSET,CBODY,ALPPHOTO].forEach(function(m){
+        if(m&&m[key(code,oldTp)]!==undefined&&m[key(code,tp)]===undefined) m[key(code,tp)]=m[key(code,oldTp)]; });
+      if(TRIMPROD2[key(code,tp)]&&TRIMPROD2[key(code,tp)].indexOf("do not sum")<0)
+        TRIMPROD2[key(code,tp)]+=" (all variants — do not sum)";
+      TRIMNOTE[key(code,tp)]=x.note;
+      if(x.gear) GEARBOX[key(code,tp)]=x.gear;
+      var list=(x.src||[]).slice();
+      if(oldSrc) oldSrc.forEach(function(y){ if(!list.some(function(z){return z[1]===y[1];})) list.push(y); });
+      if(list.length) ROWSRC[key(code,tp)]=list;
+      if(j===0&&oldPhoto) TRIMPHOTO[key(code,tp)]=oldPhoto;
+      if(!oldPhoto&&list.length) PHOTO_LINKOUT["trim:"+key(code,tp)]=[list[0][0],list[0][1]];
+      if(MPHOTO[code+"|"+oldFull]&&j===0) MPHOTO[code+"|"+x.r[0]]=MPHOTO[code+"|"+oldFull];
+      if(TRIM_GALLERY[code+"|"+oldFull]&&j===0) TRIM_GALLERY[code+"|"+x.r[0]]=TRIM_GALLERY[code+"|"+oldFull];
+    });
+    var plist=PRICES[code]||[];
+    for(var q=0;q<plist.length;q++) if(plist[q]&&plist[q][0]===oldTp) plist[q][0]=priceTp;
+    delete MPHOTO[code+"|"+oldFull]; delete TRIM_GALLERY[code+"|"+oldFull];
+    deleteMaps(code,oldTp);
+  }
+
+  /* Merged factory rows, split by engine/market. Acceleration figures
+     are factory 0-100 km/h (dagger basis by market logic). */
+  split("F10","523i",[
+    {r:["N52 2.5L I6 · 523i (N52)",201,250,"8.5",145,"Asia — not North America"],
+     note:"2010–2011 · Asia only. 2.5-litre N52B25, 204 PS (201 hp), 250 Nm, 8-speed auto only. The European 523i used a 3.0-litre N53 at the same power rating — separate row. The Chinese long-wheelbase F18 523Li is a different car and is not merged here.",
+     gear:"8-speed auto (ZF 8HP) only",
+     src:[["Wikipedia, BMW 5 Series (F10) engine table","https://en.wikipedia.org/wiki/BMW_F10"],
+          ["paultan.org, F10 5 Series launch variants (Malaysia)","https://paultan.org/2010/05/07/bmw-unveils-all-new-f10-5-series-2-variants-from-rm398k/"]]},
+    {r:["N53 3.0L I6 · 523i (N53)",201,270,"7.9",148,"Europe — not North America"],
+     note:"2010–2011 · Europe only. 3.0-litre N53B30, 204 PS (201 hp), 270 Nm; 6-speed manual 7.9 s / 148 mph, 8-speed auto 8.2 s / 145 mph (factory 0–100 km/h). The Asian 523i used a 2.5-litre N52 — separate row. German launch price stays on this European row.",
+     gear:"6-speed manual / 8-speed auto (ZF 8HP)",
+     src:[["Carfolio, BMW 523i (F10) specifications","https://www.carfolio.com/bmw-523i-208021"],
+          ["auto-data.net, BMW 523i (F10) 204 hp Steptronic","https://www.auto-data.net/en/bmw-5-series-sedan-f10-523i-204hp-steptronic-28205"]]}
+  ],"523i (N53)");
+  split("F25","sDrive18d",[
+    {r:["N47 2.0L Diesel · sDrive18d (N47)",141,360,"9.9",121,"Europe — not North America"],
+     note:"2012–2014 · Europe — not North America. 143 PS (141 hp), 360 Nm; 6-speed manual 9.9 s / 121 mph, 8-speed auto 10.3 s / 118 mph (factory 0–100 km/h). BMW press material quoting 143 hp is stating PS. 2012 German price stays on this row.",
+     gear:"6-speed manual / 8-speed auto (ZF 8HP)",
+     src:[["BMW PressClub, X3 sDrive18d entry-level model","https://newsroom.bmwgroup.com/global/even-greater-variety-even-greater-efficiency-new-entry-level-model-bmw-x3-sdrive18d"]]},
+    {r:["B47 2.0L Diesel · sDrive18d (B47)",148,360,"9.5",121,"Europe — not North America"],
+     note:"2014–2017 · Europe — not North America. 150 PS (148 hp), 360 Nm; 6-speed manual 9.5 s / 121 mph, 8-speed auto 9.8 s (factory 0–100 km/h). BMW specification valid from 04/2014; some listings date the change to 2015.",
+     gear:"6-speed manual / 8-speed auto (ZF 8HP)",
+     src:[["BMW technical specifications PDF, X3 sDrive18d (B47)","https://newsroom.bmwgroup.com/emea/download/a1e76ebc-d9d6-41a1-9788-5d7aac55a56e/20260831131638303-534.pdf"]]}
+  ],"sDrive18d (N47)");
+
+  /* Four-cylinder F10 525d kept the N47D20T1 for its whole life; there
+     was no B47 525d in this generation. Merge the phantom split row
+     back into the N47 row and remove every overlay key for it. */
+  (function(){
+    var e=rowsOf("F10");
+    for(var i=e.length-1;i>=0;i--) if(tpOf(e[i])==="525d (B47 four)") e.splice(i,1);
+    deleteMaps("F10","525d (B47 four)");
+    for(var j=PHOTO_SWAP.length-1;j>=0;j--)
+      if(PHOTO_SWAP[j][0]==="trim"&&PHOTO_SWAP[j][1]==="F10|525d (B47 four)") PHOTO_SWAP.splice(j,1);
+    TRIMNOTE["F10|525d (N47 four)"]="2011–2016 · Europe — not North America. Four-cylinder 525d kept the N47D20T1 (218 PS / 215 hp, 450 Nm) for its whole life, facelift years included; there was no B47-engined 525d in the F10.";
+    var list=ROWSRC["F10|525d (N47 four)"]||[];
+    list.push(["Baureihenarchiv, BMW F10 type list (525d four-cylinder = N47D20T1)","https://www.bimmerarchiv.de/e-code/f10.html"]);
+    ROWSRC["F10|525d (N47 four)"]=list;
+  })();
+
+  /* Sourced period prices (exact keys). */
+  var PF={
+    "E30|M3 Convertible":"DM 93,250 (Germany, 1988)",
+    "E34|M5 Touring":"DM 127,650 (Germany, 1992)",
+    "E34|525iX":"£29,265 (UK, 1992)",
+    "E32|750iL":"DM 119,000 (Germany, 1987)",
+    "E31|840Ci (M62 4.4, 1996–1999)":"£57,345 (UK, 1996)",
+    "E36/7|M Roadster/Coupe S54 (Europe)":"£35,845 (UK, 2001; Parkers figure, possible database carry-over from the S50 car)",
+    "E23|730":"DM 33,600 (Germany, 1977)",
+    "E24|L6 (US)":"$49,500 (US, 1987)",
+    "E3|Bavaria 3.0 (US)":"$7,545 (US, 1973)",
+    "E9|3.0 CSA":"DM 28,416 (Germany, 1971; forum citing Rosellen, 1973)",
+    "E10|2002 tii Touring":"DM 13,653 (Germany, 1971; catalogue price, year is production start)",
+    "F20|118i (B38)":"€24,800 (Germany, 2015; 5-door)",
+    "F20|116d (B37)":"€26,950 (Germany, 2015; 5-door)",
+    "F20|125d (B47)":"€37,100 (Germany, 2015; 5-door)",
+    "F30|320i (B48)":"€35,450 (Germany, 2016)",
+    "F30|318d (B47)":"€35,200 (Germany, 2016; July 2015 launch price not sourced)",
+    "F30|318i (B38)":"€30,200 (Germany, 2015)",
+    "F32|420i (B48)":"€37,550 (Germany, 2016)",
+    "F32|418d (B47)":"€38,600 (Germany, 2016)",
+    "E90|335i (N55)":"€43,150 (Germany, 2010)",
+    "E87|135i (E82, N55)":"€40,750 (Germany, 2011)",
+    "E60|530i (N53)":"€45,500 (Germany, 2007)",
+    "G05|X5 M Competition (S68 LCI)":"$122,300 (US, 2024; plus $995 destination)",
+    "G06|X6 M Competition (S68 LCI)":"$127,200 (US, 2024; plus $995 destination)",
+    "U06|216i":"€34,000 (Germany, 2022)",
+    "U10|xDrive20d":"€52,300 (Germany, 2024)",
+    "U11|sDrive20d":"€48,800 (Germany, 2024; variant added 2024)",
+    "F20|125i (B48)":"€38,300 (Germany, 2017; Urban Line price, base price not sourced)",
+    "F15|sDrive25d (B47)":"€65,690 (Germany; M Sportpaket price, base price and year not sourced)",
+    "G02|xDrive30d":"€66,000 (Germany, 2018; M Sport price, base price not sourced)"
+  };
+  Object.keys(PF).forEach(function(k){ PRICEFILL[k]=PF[k]; });
+
+  /* Per-row data sources for rows that had none. */
+  var RS={
+    "E70|X5 M50d":[["BMW press release 26.01.2012, M Performance Automobiles (Ausmotive reprint)","https://www.ausmotive.com/2012/01/26/bmw-m-performance-embraces-diesel-power.html"]],
+    "E71|X6 M50d":[["BMW press release 26.01.2012, M Performance Automobiles (Ausmotive reprint)","https://www.ausmotive.com/2012/01/26/bmw-m-performance-embraces-diesel-power.html"]],
+    "F10|M550d xDrive":[["BMW press release 26.01.2012, M Performance Automobiles (Ausmotive reprint)","https://www.ausmotive.com/2012/01/26/bmw-m-performance-embraces-diesel-power.html"]],
+    "F30|M3 CS (F80)":[["BMW M, The BMW M3 CS F80","https://www.bmw-m.com/en/topics/magazine-article-pool/der-bmw-m3-cs-f80.html"]],
+    "F32|M4 GTS (F82)":[["BMW PressClub media information 10/2015 (PDF)","https://newsroom.bmwgroup.com/apac/download/f948ebbb-47fa-4558-ae72-1db00729052d/20260729120212501-511.pdf"]],
+    "F22|M2 CS (F87)":[["BMW PressClub, The new BMW M2 CS","https://newsroom.bmwgroup.com/global/the-new-bmw-m2-cs/"]],
+    "F15|X5 M":[["BMW PressClub USA, new X5 M and X6 M (2014)","https://newsroom.bmwgroup.com/americas/the-new-bmw-x5-m-and-x6-m--the-second-generation-of-the-bmw-m-gmbh-ultra-high-performance-sports-activity-vehicle-and-sports-activity-coupe"]],
+    "F16|X6 M":[["BMW PressClub USA, new X5 M and X6 M (2014)","https://newsroom.bmwgroup.com/americas/the-new-bmw-x5-m-and-x6-m--the-second-generation-of-the-bmw-m-gmbh-ultra-high-performance-sports-activity-vehicle-and-sports-activity-coupe"]],
+    "I12|i8 Coupe":[["BMW press release 29 Nov 2017 (bimmerarchive reprint)","https://www.bimmerarchive.org/article/2017-11-29-the-new-bmw-i8-roadster.html"]],
+    "I01|i3 60 Ah":[["BMW PressClub technical specifications, i3 07/2016 (PDF)","https://newsroom.bmwgroup.com/emea/download/25558ece-ad88-44bd-9d1f-880b62b542d6/20260903113124511-782.pdf"]],
+    "G30|M5 CS":[["BMW PressClub media information 01/2021 (PDF)","https://newsroom.bmwgroup.com/emea/download/d6c937ee-e3a0-4cc5-bb9c-6f0e6264fae2/20260909124654635-878.pdf"]],
+    "G20|M3 CS (G80)":[["BMW M, BMW M3 CS of 2023","https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m3-cs-g80.html"]],
+    "G22|M4 CSL (G82)":[["BMW USA press information 19 May 2022 (PDF)","https://newsroom.bmwgroup.com/americas/download/c2192ede-c51e-4686-ab1c-24047477c5e4/20260729090215660-773.pdf"]],
+    "G22|3.0 CSL (G82)":[["BMW PressClub media information 24 Nov 2022 (PDF)","https://newsroom.bmwgroup.com/americas/download/98df5287-9cdd-4096-ba8d-9098af69891a/20260903113124511-782.pdf"]],
+    "F01|ActiveHybrid 7 (pre-LCI)":[["BMW USA press release 13 Aug 2009 (Autoblog reprint)","https://www.autoblog.com/features/officially-official-2010-bmw-activehybrid-7"]],
+    "E89|sDrive35is":[["BMW PressClub, Z4 sDrive35is","https://newsroom.bmwgroup.com/global/the-top-performer-in-the-roadster-range-the-bmw-z4-sdrive35is"]],
+    "G11|Alpina B7":[["Alpina press release 8 Feb 2016 (bimmerarchive reprint; car is G12 long-wheelbase based)","https://www.bimmerarchive.org/article/2016-02-08-the-new-bmw-alpina-b7-biturbo.html"]],
+    "F13|Alpina B6":[["MotorAuthority, Alpina B6 Biturbo Coupe (F13)","https://www.motorauthority.com/news/1070013_alpina-adds-6-series-based-b6-biturbo-coupe-to-lineup"]],
+    "G01|Alpina XD3":[["Alpina press information Mar 2018 (transcription)","https://www.readkong.com/page/bmw-alpina-xd3-and-xd4-awd-left-hand-drive-7925167"]],
+    "G02|Alpina XD4":[["Alpina press information Mar 2018 (transcription)","https://www.readkong.com/page/bmw-alpina-xd3-and-xd4-awd-left-hand-drive-7925167"]],
+    "U06|216i":[["MeinAuto, BMW 2 Series Active Tourer (U06) test and prices 2022","https://MeinAuto.de/testberichte/bmw-2er-active-tourer-ii-test-2022-frische-motoren-fur-den-kompakt-van"]],
+    "U10|xDrive20d":[["BavariaDirekt / ADAC vehicle data, BMW X2 xDrive20d (U10)","https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/bmw/x2/f39/x2-xdrive20d/"]],
+    "U11|sDrive20d":[["BavariaDirekt / ADAC vehicle data, BMW X1 sDrive20d (U11)","https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/bmw/x1/u11/x1-sdrive20d/"]],
+    "G02|xDrive30d":[["BavariaDirekt / ADAC vehicle data, BMW X4 xDrive30d M Sport (G02)","https://www.bavariadirekt.de/fahrzeugdaten/kfz-suche/bmw/x4/g02/x4-xdrive30d-5/"]],
+    "E46|G-Power G3 CSL V10 Coupé":[["ConceptCarz, BMW M3 CSL V10 (G-Power)","https://www.conceptcarz.com/s14103/bmw-m3-csl-v10.aspx"]]
+  };
+  Object.keys(RS).forEach(function(k){ if(!ROWSRC[k]) ROWSRC[k]=RS[k]; });
+
+  GEARBOX["E46|G-Power G3 CSL V10 Coupé"]="7-speed SMG (secondary spec listings; donor-retention wording not found)";
+
+  /* Weights with basis stated exactly as sourced. */
+  var W={
+    "F32|M4 GTS (F82)":"1,510 kg DIN (1,585 kg EU)",
+    "G22|M4 CSL (G82)":"1,625 kg DIN (1,700 kg EU)",
+    "G20|M3 CS (G80)":"1,765 kg DIN (1,840 kg EU)",
+    "F22|M2 CS (F87)":"1,550 kg DIN manual / 1,575 kg DIN M DCT (EU 1,625 / 1,650 kg)",
+    "I01|i3 60 Ah":"1,195 kg DIN (1,270 kg EU)",
+    "G26|i4 M50":"2,215 kg DIN (2,290 kg EU)",
+    "NA5|iX3 50 xDrive":"2,285 kg DIN (2,360 kg EU, provisional)",
+    "E30|M3 Sport Evolution":"~1,200 kg kerb (DIN basis not verified)",
+    "E34|M5 3.8":"1,650 kg kerb (1992–94 5MT catalogue; 1,725 kg quoted for 1994 6MT, basis unspecified)",
+    "E36|M3 GT":"1,440 kg (basis unstated; some sources list the 1,460 kg standard-M3 figure)"
+  };
+  Object.keys(W).forEach(function(k){ WEIGHT[k]=W[k]; });
+
+  /* The Z8 Coupé Prototype is a separate one-off built on the
+     production Z8, not the 1997 Z07 Concept coupé; both entries stay. */
+  PROTOSRC["z8coupe"]=[["evo, BMW Z8 history","https://www.evo.co.uk/bmw/z8"],
+    ["Wikimedia Commons, BMW Z8 C photographed at Motortreff Bella Italia 2024, Munich","https://commons.wikimedia.org/wiki/File:BMW_Z8_C,_Motortreff_Bella_Italia_2024,_Munich_(P1190309).jpg"]];
+})();
+
 /* init */
 /* Lists were first built before the photo-removal overlay nulled
    unlicensed prototype/M photos, leaving stale <img> cards pointing
