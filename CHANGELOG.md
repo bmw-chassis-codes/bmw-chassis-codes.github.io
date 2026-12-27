@@ -3,6 +3,22 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-27 (designer coverage completed honestly)
+
+- Designer field now present on all 103 generations
+  (was 79). Of the 24 added, 12 have a named model or
+  exterior designer at medium confidence or better
+  (including the 326, 327, 328 team, 501, F52, F44, U10,
+  F74, NA0 i3 and G65 X5); 6 are whole-generation
+  unknown or head-role-only (320/321, U06, F70, NA5 iX3
+  individual designer, NA7 iX4, G50 3 Series); and 6 are
+  partial role splits with the stylist unknown (3/15,
+  3/20, 303, 329, 335, 600). Unknown means no credible
+  per-model source was found — chief/head-of-design roles
+  are labelled as such and never passed off as the
+  exterior designer. Each added entry carries a source
+  link on its detail page.
+
 ## 2026-12-27 (Z8 exterior photos)
 
 - E52 Z8 generation/trim lead photo was an interior shot;
