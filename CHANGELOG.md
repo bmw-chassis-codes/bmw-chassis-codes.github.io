@@ -3,6 +3,20 @@
 Notable updates to [BMW Chassis Codes](https://bmw-chassis-codes.github.io/).
 Newest first.
 
+## 2026-12-27 (Z8 exterior photos)
+
+- E52 Z8 generation/trim lead photo was an interior shot;
+  replaced with a freely licensed exterior (Calreyn88,
+  CC BY-SA 4.0, Wikimedia Commons). Alpina Roadster V8 lead
+  was likewise an interior; replaced with an exterior of the
+  exact car (Charles from Port Chester, New York, CC BY 2.0,
+  Wikimedia Commons). Both interiors kept as labelled
+  gallery extras, and the E52 body gallery now leads with
+  exterior photos instead of the dashboard shot.
+- Interior-lead scan of hero/body/trim/Alpina/gallery lead
+  credits: no other interior-only leads found; other
+  interior photos are labelled gallery extras.
+
 ## 2026-12-26 (licensed photos: outside-source leads verified)
 
 - Photo leads from an outside source were verified one by one
